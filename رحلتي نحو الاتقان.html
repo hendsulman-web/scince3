@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رحلتي نحو الإتقان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* اتجاه التصميم: صفحات دراسة هادئة بألوان الوحدات الثلاث، وبطاقات كبيرة مناسبة لعمر ٨ سنوات */
+:root{
+  --bg:#f2f8f5; --surface:#ffffff; --ink:#15303f; --muted:#587080; --line:#d6e5dd;
+  --brand:#0f6b73; --u1:#2a9456; --u2:#1c78a8; --u3:#bd6419; --star:#f5b700;
+  --good:#1b9a55; --goodbg:#e3f6ea; --bad:#d63e49; --badbg:#fdeaec; --soft:#e8f2ee;
+  --display:"Cairo","Segoe UI",Tahoma,Arial,sans-serif; --body:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;
+  --r:16px; --shadow:0 2px 0 rgba(21,48,63,.08);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1c23; --surface:#162932; --ink:#e8f2ef; --muted:#9ab3bb; --line:#294552;
+  --brand:#4fc1c9; --u1:#55c283; --u2:#5db4e2; --u3:#f0a05a; --star:#ffd23f;
+  --good:#52d38b; --goodbg:#143a29; --bad:#ff7a84; --badbg:#41202a; --soft:#1d3640; --shadow:none; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0e1c23; --surface:#162932; --ink:#e8f2ef; --muted:#9ab3bb; --line:#294552;
+  --brand:#4fc1c9; --u1:#55c283; --u2:#5db4e2; --u3:#f0a05a; --star:#ffd23f;
+  --good:#52d38b; --goodbg:#143a29; --bad:#ff7a84; --badbg:#41202a; --soft:#1d3640; --shadow:none; color-scheme:dark;}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.8}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.4;margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:2px solid var(--line)}
+.top div{max-width:960px;margin:auto;display:flex;align-items:center;gap:12px;padding:8px 16px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:20px;color:var(--brand);text-decoration:none;margin-inline-end:auto}
+nav{display:flex;gap:6px}
+nav a{padding:6px 14px;border-radius:99px;text-decoration:none;font-weight:600;font-size:16px;color:var(--muted)}
+nav a.on{background:var(--soft);color:var(--brand)}
+#stars{font-weight:700;background:var(--soft);border-radius:99px;padding:4px 14px;font-size:16px}
+#stars small{color:var(--muted);font-weight:400}
+.starico{color:var(--star)}
+main{max-width:960px;margin:auto;padding:20px 16px 56px}
+.btn{display:inline-block;border:0;background:var(--brand);color:#fff;font-weight:700;padding:10px 22px;border-radius:99px;cursor:pointer;text-decoration:none;font-size:17px;box-shadow:var(--shadow)}
+:root[data-theme="dark"] .btn{color:#06222a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#06222a}}
+.btn.alt{background:var(--star);color:#3a2a00}
+.btn.ghost{background:transparent;color:var(--brand);border:2px solid var(--brand);box-shadow:none}
+.btn:active{transform:translateY(1px)}
+/* الرئيسية */
+.hero{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;background:var(--surface);border:2px solid var(--line);border-radius:24px;padding:24px}
+.eyebrow{margin:0 0 4px;color:var(--muted);font-weight:600;font-size:15px}
+.hero h1{font-size:34px;font-weight:800}
+.lead{margin:8px 0 14px;max-width:52ch}
+.namebox label{display:block;font-weight:600;font-size:15px;color:var(--muted)}
+.namebox div{display:flex;gap:8px;flex-wrap:wrap}
+.namebox input{flex:1;min-width:160px;max-width:280px;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:6px 12px}
+.prog{text-align:center}
+.ring{--p:0;width:124px;height:124px;border-radius:50%;background:conic-gradient(var(--star) calc(var(--p)*1%),var(--soft) 0);display:grid;place-items:center;margin:0 auto 6px;position:relative}
+.ring::before{content:"";position:absolute;inset:12px;background:var(--surface);border-radius:50%}
+.ring b{position:relative;font-size:26px;font-weight:800}
+.prog p{margin:0;line-height:1.5}
+.quick{display:flex;gap:10px;margin:16px 0;flex-wrap:wrap}
+.unit{margin-top:22px;background:var(--surface);border:2px solid var(--line);border-top:8px solid var(--uc);border-radius:20px;padding:16px 18px 20px}
+.unit>header{display:flex;align-items:center;gap:12px}
+.un{width:44px;height:44px;border-radius:12px;background:var(--uc);color:#fff;display:grid;place-items:center;font-weight:800;font-size:22px;flex:none}
+:root[data-theme="dark"] .un{color:#06222a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .un{color:#06222a}}
+.unit h2{font-size:23px}
+.chn{margin:16px 0 8px;font-size:17px;color:var(--muted);font-weight:700}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.lcard{display:flex;flex-direction:column;gap:2px;text-decoration:none;background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:12px 14px;transition:border-color .15s,transform .15s}
+.lcard:hover{border-color:var(--uc);transform:translateY(-2px)}
+.lcard .art{font-size:26px;letter-spacing:4px}
+.lcard .lt{font-size:14px;color:var(--muted);font-weight:600}
+.lcard b{font-size:19px;line-height:1.5}
+.lcard .ls{margin-top:4px;color:var(--star);font-weight:700;letter-spacing:2px;font-size:17px}
+.foot{margin-top:28px;text-align:center;color:var(--muted);font-size:14px}
+/* الدرس */
+.back{display:inline-block;margin-bottom:8px;text-decoration:none;color:var(--muted);font-weight:600}
+.lhead{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--uc);color:#fff;border-radius:22px;padding:18px 22px}
+.lhead .eyebrow{color:rgba(255,255,255,.85)}
+.lhead h1{font-size:30px;font-weight:800}
+:root[data-theme="dark"] .lhead{color:#06222a}
+:root[data-theme="dark"] .lhead .eyebrow{color:rgba(6,34,42,.8)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lhead{color:#06222a}:root:not([data-theme="light"]) .lhead .eyebrow{color:rgba(6,34,42,.8)}}
+.bigart{font-size:40px;letter-spacing:6px;white-space:nowrap}
+.tabs{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}
+.tabs button{flex:1;min-width:120px;padding:10px 12px;border-radius:14px;border:2px solid var(--line);background:var(--surface);font-weight:700;cursor:pointer}
+.tabs button.on{background:var(--uc);border-color:var(--uc);color:#fff}
+:root[data-theme="dark"] .tabs button.on{color:#06222a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tabs button.on{color:#06222a}}
+.tabs small{opacity:.8}
+.tools{margin-bottom:10px}
+.blk{background:var(--surface);border:2px solid var(--line);border-radius:var(--r);padding:14px 18px;margin-bottom:14px}
+.blk h3{font-size:21px;color:var(--uc);margin-bottom:6px}
+.blk ul,.cc ul{margin:0;padding-inline-start:22px}
+.blk li,.cc li{margin:4px 0}
+.blk li::marker,.cc li::marker{color:var(--uc)}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:6px 52px 6px 0;margin:6px 0}
+.steps li::before{content:counter(s,arabic-indic);position:absolute;right:0;top:4px;width:36px;height:36px;border-radius:50%;background:var(--uc);color:#fff;display:grid;place-items:center;font-weight:800}
+:root[data-theme="dark"] .steps li::before{color:#06222a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .steps li::before{color:#06222a}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.cc{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 14px}
+.cc h4{font-size:18px;color:var(--uc);margin-bottom:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--bg);border:2px solid var(--uc);border-radius:99px;padding:2px 16px;font-weight:600}
+.def{display:flex;gap:14px;align-items:flex-start;background:var(--bg);border:2px solid var(--uc);border-radius:var(--r);padding:12px 16px;margin-bottom:14px}
+.def .k{flex:none;background:var(--uc);color:#fff;font-weight:800;border-radius:12px;padding:4px 14px;font-size:19px}
+:root[data-theme="dark"] .def .k{color:#06222a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .def .k{color:#06222a}}
+.def p{margin:0}
+.fact{background:var(--soft);border-radius:var(--r);padding:12px 18px;margin-bottom:14px;font-weight:600}
+.note{background:var(--goodbg);border-radius:var(--r);padding:10px 18px;margin-bottom:14px}
+.note b{color:var(--good)}.note p{margin:2px 0 0}
+.cta{text-align:center;margin:22px 0;display:grid;gap:8px;justify-items:center}
+.cta p{margin:0}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+/* الأنشطة */
+.act{background:var(--surface);border:2px solid var(--line);border-radius:var(--r);padding:14px 18px;margin-bottom:16px}
+.act.fin{border-color:var(--good)}
+.act h3{font-size:21px;display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.act h3 span{width:34px;height:34px;border-radius:50%;background:var(--uc);color:#fff;display:grid;place-items:center;font-size:18px;flex:none}
+:root[data-theme="dark"] .act h3 span{color:#06222a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .act h3 span{color:#06222a}}
+.hint{color:var(--muted);font-size:15px;margin:0 0 10px}
+.mt{display:grid;grid-template-columns:1fr 1.4fr;gap:12px}
+.col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.mi,.tile,.opt{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 12px;text-align:right;cursor:pointer;font-weight:600;line-height:1.6}
+.mi.sel,.tile.sel{border-color:var(--brand);background:var(--soft);box-shadow:0 0 0 3px var(--soft)}
+.mi.ok,.tile.ok{border-color:var(--good);background:var(--goodbg);cursor:default}
+.no{animation:shake .4s;border-color:var(--bad)!important;background:var(--badbg)!important}
+@keyframes shake{20%{transform:translateX(6px)}40%{transform:translateX(-6px)}60%{transform:translateX(4px)}80%{transform:translateX(-4px)}}
+.tray{display:flex;flex-wrap:wrap;gap:8px;min-height:48px;margin-bottom:12px}
+.buckets{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:10px}
+.bucket{border:2px dashed var(--uc);border-radius:14px;padding:8px;cursor:pointer;background:var(--bg);min-width:0}
+.bucket h4{text-align:center;font-size:18px;color:var(--uc);margin-bottom:6px}
+.drop{display:flex;flex-direction:column;gap:6px;min-height:44px}
+.slots{list-style:none;counter-reset:o;padding:0;margin:0 0 12px;display:grid;gap:6px}
+.slot{counter-increment:o;min-height:46px;border:2px dashed var(--line);border-radius:12px;padding:6px 14px 6px 12px;display:flex;align-items:center;gap:10px;font-weight:600}
+.slot::before{content:counter(o,arabic-indic);width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none;font-weight:800}
+.slot.on{border-style:solid;border-color:var(--good);background:var(--goodbg)}
+.slot.on::before{background:var(--good);color:#fff}
+.tf{border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:10px}
+.tf p{margin:0}
+.tfb{display:flex;gap:8px;margin:8px 0 0}
+.tf .btn{padding:4px 22px}.tf .nope{background:var(--bad);color:#fff}
+.tf.done .tfb{display:none}.tf.good{border-color:var(--good);background:var(--goodbg)}.tf.bad{border-color:var(--bad);background:var(--badbg)}
+.fb{font-weight:600;margin-top:6px!important}
+.win{margin-top:12px;background:var(--good);color:#fff;border-radius:12px;padding:6px 16px;text-align:center;font-weight:800}
+:root[data-theme="dark"] .win{color:#06222a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .win{color:#06222a}}
+/* الاختبار */
+.quizbox{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:18px 20px}
+.qhead{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--muted);font-size:15px;margin-bottom:12px}
+.bar{flex:1;height:10px;border-radius:99px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--star);border-radius:99px;transition:width .3s}
+.qt{font-size:21px;font-weight:700;margin:0 0 12px;line-height:1.7}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:center;font-size:18px}
+.opt b{flex:none;width:32px;height:32px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
+.opt:hover:not(.lock){border-color:var(--brand)}
+.opt.right{border-color:var(--good);background:var(--goodbg)}.opt.right b{background:var(--good);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}.opt.wrong b{background:var(--bad);color:#fff}
+.opt.lock{cursor:default}
+.fbq{margin:12px 0;padding:10px 16px;border-radius:12px}.fbq p{margin:2px 0 0}
+.fbq.good{background:var(--goodbg)}.fbq.bad{background:var(--badbg)}
+.intro p{margin:0 0 10px}.best{font-weight:700;color:var(--brand)}
+.pc{font-size:22px;font-weight:700;margin:0}.result{text-align:center}.result h2{font-size:32px;margin:6px 0}
+.rstars{font-size:54px;line-height:1;letter-spacing:6px;color:var(--line)}.rstars .on{color:var(--star)}
+.review{text-align:right;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 16px;margin:14px 0}
+.review h3{font-size:19px;margin-bottom:6px}
+.rv{border-top:1px solid var(--line);padding:8px 0}.rv:first-of-type{border-top:0}.rv p{margin:0;font-weight:600}.rv b{color:var(--good);display:block}.rv small{color:var(--muted);font-size:15px}
+.rbtn,.wk{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+/* البطاقات */
+.ctl{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.ctl select{border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:4px 10px;max-width:100%}
+.chk{display:flex;gap:6px;align-items:center;font-size:16px}.cnt{margin-inline-start:auto;font-weight:700;color:var(--brand)}
+.deck{text-align:center}.dn{color:var(--muted);margin:0 0 8px;font-weight:600}
+.flip{position:relative;width:100%;min-height:230px;border:0;background:none;padding:0;cursor:pointer;perspective:900px}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;border-radius:24px;backface-visibility:hidden;transition:transform .45s;font-weight:800;font-size:34px;line-height:1.5}
+.face.f{background:var(--uc);color:#fff}.face.f small{font-size:15px;font-weight:600;opacity:.9}
+.face.b{color:var(--ink);background:var(--surface);border:3px solid var(--uc);font-size:24px;font-weight:600;transform:rotateY(180deg)}
+.flip.back .f{transform:rotateY(180deg)}.flip.back .b{transform:rotateY(360deg)}
+:root[data-theme="dark"] .face.f{color:#06222a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .face.f{color:#06222a}}
+.dbtn{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+/* الشهادة */
+.cert{margin:16px auto;max-width:520px;border:6px double var(--star);border-radius:18px;padding:20px;background:var(--bg)}
+.cert p{margin:4px 0}.c1{font-size:28px;font-weight:800;color:var(--brand)}.cn{font-size:30px;font-weight:800;border-bottom:2px dotted var(--muted);display:inline-block;padding:0 24px;margin:6px 0!important}.cd{color:var(--muted);font-size:15px}
+@media (max-width:640px){
+  body{font-size:17px}
+  .hero{grid-template-columns:1fr}.hero h1{font-size:28px}.lhead h1{font-size:25px}.bigart{display:none}
+  .mt{grid-template-columns:1fr}.buckets{grid-template-columns:1fr}
+  .def{flex-direction:column;gap:6px}.brand{font-size:18px}.cnt{margin-inline-start:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div><a class="brand" href="#home">رحلتي نحو الإتقان</a><nav aria-label="التنقل"><a href="#home">الدروس</a><a href="#cards">البطاقات</a><a href="#exam">الاختبار الشامل</a></nav><span id="stars"></span></div></header>
+<main id="app"></main>
+<script>
+/* محتوى الموقع: مأخوذ حصراً من ملف «مذكرة علوم الصف الثالث - الفصل الدراسي الأول» والاختبارات المركزية المرفقة */
+const UNITS = [
+  { id: 1, name: "المخلوقات الحية", color: "var(--u1)", chapters: [
+    { name: "الفصل الأول: تعرّف المخلوقات الحية", lessons: [1, 2] },
+    { name: "الفصل الثاني: المخلوقات الحية تنمو وتتغير", lessons: [3, 4] } ] },
+  { id: 2, name: "النظام البيئي", color: "var(--u2)", chapters: [
+    { name: "الفصل الثالث: المخلوقات الحية في النظام البيئي", lessons: [5, 6] },
+    { name: "الفصل الرابع: التغيرات في النظام البيئي", lessons: [7, 8] } ] },
+  { id: 3, name: "الأرض ومواردها", color: "var(--u3)", chapters: [
+    { name: "الفصل الخامس: الأرض تتغير", lessons: [9, 10] },
+    { name: "الفصل السادس: موارد الأرض", lessons: [11, 12] } ] }
+];
+
+const LESSONS = {
+/* ---------------------------------------------------------------- 1 */
+1: { u: 1, title: "المخلوقات الحية وحاجاتها", art: "🌱 🐇 🪨", blocks: [
+  { t: "cols", h: "خصائص المخلوقات الحية", c: [
+    { h: "تنمو", i: ["<b>النمو</b> هو التغير الذي يحدث مع تقدم العمر.", "صغار المخلوقات الحية تنمو وتكبر لتصبح أكثر شبهاً بآبائها."] },
+    { h: "تستجيب", i: ["<b>الاستجابة</b> هي قدرة المخلوق الحي على التفاعل مع ما يحيط به."] },
+    { h: "تتكاثر", i: ["<b>التكاثر</b> هو أن ينتج المخلوق الحي أفراداً من نوعه.", "النباتات تتكاثر بالبذور، مثل شجرة الليمون.", "الحيوانات تتكاثر بالبيوض، مثل السحلية."] } ] },
+  { t: "list", h: "أمثلة على الاستجابة", i: ["النبات يميل نحو الضوء إذا كان في الظل.", "الأشجار تسقط أوراقها عندما يبرد الطقس.", "الطائر يطير بعيداً عند رؤية قطة.", "الأرنب يهرب عند رؤية الثعلب.", "الحرباء تغيّر لونها إذا شعرت بالخطر.", "الإنسان يبحث عن الطعام عندما يشعر بالجوع."] },
+  { t: "def", k: "الأشياء غير الحية", v: "لا تنمو، ولا تستجيب، ولا تتكاثر. مثل: الصخور، التربة، الماء." },
+  { t: "cols", h: "ما الذي تحتاجه المخلوقات الحية؟", c: [
+    { h: "الغذاء", i: ["للحصول على الطاقة.", "النباتات تصنع غذاءها بنفسها.", "الحيوانات تتغذى على مخلوقات أخرى."] },
+    { h: "الماء", i: ["لتفكيك الطعام ونقله داخل الجسم.", "يساعد على التخلص من الفضلات."] },
+    { h: "الغازات", i: ["الأكسجين للتنفس.", "النباتات تحتاج ثاني أكسيد الكربون لتصنع غذاءها."] },
+    { h: "البيئة (مكان للعيش)", i: ["بعض الحيوانات تحتاج أماكن آمنة، مثل الأرنب والثعلب اللذين يعيشان في جحور.", "الحوت يحتاج إلى البحار الواسعة."] } ] },
+  { t: "def", k: "الخلايا", v: "أجسام المخلوقات الحية تتكوّن من خلايا، وهي الوحدات البنائية الأساسية لجميع الكائنات الحية. لا يمكن رؤيتها بالعين المجردة لأنها صغيرة جداً، ونحتاج إلى المجهر لرؤيتها." }
+ ],
+ keys: [["النمو", "التغير الذي يحدث مع تقدم العمر."], ["الاستجابة", "قدرة المخلوق الحي على التفاعل مع ما يحيط به."], ["التكاثر", "أن ينتج المخلوق الحي أفراداً من نوعه."], ["الخلايا", "الوحدات البنائية الأساسية لجميع الكائنات الحية، ولا تُرى إلا بالمجهر."]],
+ acts: [
+  { type: "sort", title: "مخلوق حي أم شيء غير حي؟", b: ["مخلوق حي", "شيء غير حي"], items: [["الأرنب", 0], ["الصخور", 1], ["شجرة الليمون", 0], ["التربة", 1], ["الحرباء", 0], ["الماء", 1]] },
+  { type: "match", title: "صلي كل خاصية بمثالها", pairs: [["النمو", "صغار المخلوقات الحية تكبر لتصبح أكثر شبهاً بآبائها"], ["الاستجابة", "الأرنب يهرب عند رؤية الثعلب"], ["التكاثر", "النباتات تتكاثر بالبذور"], ["الأكسجين", "تحتاجه المخلوقات الحية للتنفس"]] },
+  { type: "tf", title: "صح أم خطأ؟", items: [["الصخور تنمو وتتكاثر.", false, "الأشياء غير الحية لا تنمو ولا تتكاثر."], ["الحرباء تغيّر لونها إذا شعرت بالخطر، وهذا مثال على الاستجابة.", true, "الاستجابة هي التفاعل مع ما يحيط بالمخلوق."], ["يمكن رؤية الخلايا بالعين المجردة.", false, "الخلايا صغيرة جداً، ونحتاج إلى المجهر لرؤيتها."], ["النباتات تحتاج ثاني أكسيد الكربون لتصنع غذاءها.", true, "هذا ما قاله الدرس عن حاجة النباتات للغازات."], ["الحيوانات تصنع غذاءها بنفسها.", false, "النباتات هي التي تصنع غذاءها، أما الحيوانات فتتغذى على مخلوقات أخرى."]] }
+ ] },
+/* ---------------------------------------------------------------- 2 */
+2: { u: 1, title: "النباتات وأجزاؤها", art: "🌿 🥕 🍃", blocks: [
+  { t: "list", h: "صفات النباتات المشتركة", i: ["تصنع غذاءها بنفسها ولا تأكل مخلوقات حية أخرى.", "تستخدم طاقة الشمس لصنع غذائها.", "معظمها يحتوي على أجزاء خضراء تساعد على صنع الغذاء.", "لا تستطيع الانتقال من مكان إلى آخر.", "معظمها له تراكيب متشابهة: الجذور، الساق، الأوراق."] },
+  { t: "cols", h: "الجذور", c: [
+    { h: "أهمية الجذور", i: ["تثبيت النبات في التربة.", "امتصاص الماء من التربة.", "امتصاص الأملاح المعدنية.", "تخزين الغذاء."] },
+    { h: "جذور وتدية", i: ["مثل الجزر والفجل."] },
+    { h: "جذور ليفية", i: ["مثل البصل والقمح والشعير."] } ] },
+  { t: "cols", h: "الساق", c: [
+    { h: "أهمية الساق", i: ["يحمل أجزاء النبات مثل الأوراق.", "ينقل الماء والأملاح المعدنية من الجذور إلى الأوراق وبقية الأجزاء."] },
+    { h: "ساق طرية غضة", i: ["مثل النعناع والبقدونس والكرفس."] },
+    { h: "ساق خشبية صلبة", i: ["مثل سيقان الأشجار والنخيل."] } ] },
+  { t: "def", k: "البناء الضوئي", v: "تصنع الأوراق الغذاء بتحويل ضوء الشمس وثاني أكسيد الكربون والماء إلى سكريات، وتنتج الأكسجين الضروري للحياة." },
+  { t: "cols", h: "أشكال الأوراق", c: [{ h: "أوراق إبرية", i: ["مثل شجر الأثل."] }, { h: "أوراق منبسطة", i: ["مثل شجر العنب."] }] }
+ ],
+ keys: [["البناء الضوئي", "تحويل ضوء الشمس وثاني أكسيد الكربون والماء إلى سكريات في الأوراق."], ["الجذور الوتدية", "مثل جذور الجزر والفجل."], ["الجذور الليفية", "مثل جذور البصل والقمح والشعير."], ["الساق", "يحمل أجزاء النبات وينقل الماء والأملاح المعدنية من الجذور إلى الأوراق."]],
+ acts: [
+  { type: "match", title: "صلي كل جزء بوظيفته", pairs: [["الجذور", "تثبّت النبات وتمتص الماء والأملاح"], ["الساق", "يحمل الأوراق وينقل الماء إليها"], ["الأوراق", "تصنع الغذاء بالبناء الضوئي"], ["الأزهار", "تنتج البذور"]] },
+  { type: "sort", title: "أي نوع من الجذور؟", b: ["جذور وتدية", "جذور ليفية"], items: [["الجزر", 0], ["البصل", 1], ["الفجل", 0], ["القمح", 1], ["الشعير", 1]] },
+  { type: "sort", title: "أي نوع من السيقان؟", b: ["ساق طرية غضة", "ساق خشبية صلبة"], items: [["النعناع", 0], ["النخيل", 1], ["البقدونس", 0], ["سيقان الأشجار", 1], ["الكرفس", 0]] }
+ ] },
+/* ---------------------------------------------------------------- 3 */
+3: { u: 1, title: "دورات حياة النباتات", art: "🌰 🌱 🌼", blocks: [
+  { t: "def", k: "البذرة", v: "تركيب يمكن أن ينبت ويصبح نباتاً جديداً. تحتوي البذرة على جنين." },
+  { t: "def", k: "الجنين", v: "جزء صغير في البذرة يستمد غذاءه منها لينمو." },
+  { t: "chips", h: "ما تحتاجه البذرة لتنمو", i: ["الماء", "الغذاء", "درجة حرارة مناسبة لتنبت"] },
+  { t: "steps", h: "مراحل نمو البذرة", i: ["تُزرع البذرة في التربة.", "تمتص البذرة الماء وتنتفخ وتكسر الغلاف الخارجي.", "يبدأ الجذر في النمو إلى أسفل التربة، ويندفع الساق إلى الأعلى.", "تنمو أوراق النبات وتبدأ في صنع الغذاء.", "ينمو النبات ويكبر، ويصبح قادراً على التكاثر وإنتاج بذور جديدة."] },
+  { t: "def", k: "الزهرة", v: "جزء من النبات يكوّن البذور، وأحياناً الثمار. تُعدّ الأزهار مصنعاً لإنتاج البذور." },
+  { t: "cols", h: "جزءا النباتات الزهرية", c: [{ h: "جزء ذكري", i: ["يُنتج حبوب اللقاح."] }, { h: "جزء أنثوي", i: ["يُنتج البويضات."] }] },
+  { t: "list", h: "التلقيح والثمرة", i: ["تنتقل حبوب اللقاح بواسطة الرياح والحشرات مثل النحل.", "اندماج حبة اللقاح مع البويضة يسمى <b>التلقيح</b>.", "تتكوّن الثمرة حول البذرة في النباتات الزهرية، وتحمل البذور.", "تنتقل البذور بالماء والرياح والحيوانات."] },
+  { t: "def", k: "دورة الحياة", v: "المراحل التي يمر بها المخلوق الحي في حياته." },
+  { t: "steps", h: "دورة حياة النباتات الزهرية", i: ["تبدأ النباتات ببذرة.", "تنمو البذرة وتصبح نباتاً مكتمل النمو.", "يتكاثر النبات وينتج بذوراً جديدة.", "يموت النبات ويتفكك، ويصبح جزءاً من التربة فيضيف غذاءً إليها."] }
+ ],
+ keys: [["البذرة", "تركيب يمكن أن ينبت ويصبح نباتاً جديداً."], ["الجنين", "جزء صغير في البذرة يستمد غذاءه منها لينمو."], ["الزهرة", "جزء من النبات يكوّن البذور والثمار أحياناً."], ["التلقيح", "اندماج حبة اللقاح مع البويضة."], ["الثمرة", "تتكوّن حول البذرة في النباتات الزهرية وتحمل البذور."], ["دورة الحياة", "المراحل التي يمر بها المخلوق الحي في حياته."]],
+ acts: [
+  { type: "order", title: "رتبي مراحل نمو البذرة", items: ["تُزرع البذرة في التربة", "تمتص البذرة الماء وتنتفخ", "ينمو الجذر لأسفل ويندفع الساق لأعلى", "تنمو الأوراق وتبدأ في صنع الغذاء", "يكبر النبات ويصبح قادراً على التكاثر"] },
+  { type: "order", title: "رتبي دورة حياة النبات الزهري", items: ["بذرة", "نبات مكتمل النمو", "يتكاثر وينتج بذوراً جديدة", "يموت ويتفكك ويضيف غذاءً إلى التربة"] },
+  { type: "match", title: "صلي المصطلح بمعناه", pairs: [["البذرة", "تركيب يمكن أن ينبت ويصبح نباتاً جديداً"], ["الجنين", "جزء صغير في البذرة يستمد غذاءه منها"], ["التلقيح", "اندماج حبة اللقاح مع البويضة"], ["الثمرة", "تتكوّن حول البذرة وتحمل البذور"], ["دورة الحياة", "المراحل التي يمر بها المخلوق الحي"]] }
+ ] },
+/* ---------------------------------------------------------------- 4 */
+4: { u: 1, title: "دورات حياة الحيوانات", art: "🐸 🪲 🥚", blocks: [
+  { t: "steps", h: "دورة حياة الحيوان", i: ["يولد الحيوان وينمو.", "يتكاثر الحيوان.", "يموت ويتحلل، ويصبح جزءاً من التربة."] },
+  { t: "steps", h: "دورة حياة الضفدع", i: ["<b>البيضة:</b> تضع أنثى الضفدع بيوضها في الماء.", "<b>أبو ذنيبة:</b> يفقس من البيضة، ويسبح ويتنفس بالخياشيم.", "<b>الضفدع الصغير:</b> ينمو لأبي ذنيبة أرجل ورئتان.", "<b>الضفدع المكتمل النمو:</b> ينتقل إلى اليابسة ويستطيع التكاثر."] },
+  { t: "steps", h: "دورة حياة الخنفساء", i: ["<b>البيضة:</b> تبدأ الخنفساء حياتها من البيضة.", "<b>اليرقة:</b> تفقس البيضة وتخرج منها اليرقة، وتتغذى على الحشرات.", "<b>العذراء:</b> تتحول اليرقة إلى عذراء، وتكوّن حولها قشرة صلبة، وبعدها تنمو أجنحتها.", "<b>الخنفساء المكتملة النمو:</b> لها أجنحة حمراء وتستطيع التكاثر."] },
+  { t: "note", v: "من أسئلة المراجعة: الضفدع لا يشبه أبويه وهو صغير ويمر بمرحلة التحول. الطيور والزواحف والأسماك تتكاثر بالبيوض، وصغار السلاحف والدجاج تبدأ حياتها بالبيضة." }
+ ],
+ keys: [["أبو ذنيبة", "مرحلة في حياة الضفدع يسبح فيها ويتنفس بالخياشيم."], ["اليرقة", "مرحلة في حياة الخنفساء تفقس من البيضة وتتغذى على الحشرات."], ["العذراء", "مرحلة تكوّن فيها اليرقة قشرة صلبة وتنمو أجنحتها."]],
+ acts: [
+  { type: "order", title: "رتبي دورة حياة الضفدع", items: ["البيضة", "أبو ذنيبة", "الضفدع الصغير", "الضفدع المكتمل النمو"] },
+  { type: "order", title: "رتبي دورة حياة الخنفساء", items: ["البيضة", "اليرقة", "العذراء", "الخنفساء المكتملة النمو"] },
+  { type: "match", title: "صلي كل مرحلة بما يحدث فيها", pairs: [["البيضة", "تضعها أنثى الضفدع في الماء"], ["أبو ذنيبة", "يسبح ويتنفس بالخياشيم"], ["الضفدع الصغير", "ينمو له أرجل ورئتان"], ["اليرقة", "تتغذى على الحشرات"], ["العذراء", "تكوّن قشرة صلبة وتنمو أجنحتها"], ["الخنفساء المكتملة", "لها أجنحة حمراء وتستطيع التكاثر"]] }
+ ] },
+/* ---------------------------------------------------------------- 5 */
+5: { u: 2, title: "السلاسل والشبكات الغذائية", art: "🐇 🦁 🍄", blocks: [
+  { t: "def", k: "النظام البيئي", v: "مجموعة المخلوقات الحية والأشياء غير الحية التي تتشارك في بيئة معينة، ويوجد بينها تفاعل." },
+  { t: "cols", h: "مكونات النظام البيئي", c: [{ h: "مخلوقات حية", i: ["النباتات والحيوانات."] }, { h: "أشياء غير حية", i: ["التربة والماء والشمس."] }] },
+  { t: "cols", h: "حجم النظام البيئي", c: [{ h: "صغير", i: ["بركة ماء أو جذع شجرة."] }, { h: "كبير", i: ["الغابة أو الصحراء أو البحر أو المحيط."] }] },
+  { t: "list", h: "كل نظام بيئي له ما يميزه", i: ["مناخ خاص وتربة تميزه عن غيره.", "بعضها جاف، وبعضها مغطى بالأشجار أو الثلج، وبعضها تحت الماء."] },
+  { t: "def", k: "الموطن", v: "مكان يعيش فيه المخلوق الحي ويجد فيه حاجاته الأساسية." },
+  { t: "list", h: "إذا أصبحت البيئة فجأة أكثر برودة", i: ["يقل نمو النباتات.", "يقل عدد الحيوانات التي تتغذى على النباتات.", "قد تزداد فرصة نمو نباتات وحيوانات أخرى تناسب البيئة الجديدة."] },
+  { t: "def", k: "السلسلة الغذائية", v: "سلسلة من المخلوقات الحية يعتمد فيها الواحد على الآخر في تغذيته." },
+  { t: "cols", h: "أدوار المخلوقات في السلسلة", c: [
+    { h: "المنتج", i: ["أول مخلوق في السلسلة.", "مخلوق حي يصنع غذاءه بنفسه، كالنباتات."] },
+    { h: "المستهلك", i: ["المخلوق الثاني في السلسلة.", "مخلوق حي يتغذى على مخلوقات حية أخرى، كالحيوانات."] },
+    { h: "المحللات", i: ["مخلوقات حية تحلل أجسام الحيوانات والنباتات الميتة (بكتيريا، ديدان)."] } ] },
+  { t: "def", k: "الشبكة الغذائية", v: "عدد من السلاسل الغذائية المتشابكة." },
+  { t: "cols", h: "أنواع المستهلكات", c: [
+    { h: "آكلات الأعشاب", i: ["تعتمد على النباتات.", "مثل الأرانب."] },
+    { h: "آكلات اللحوم", i: ["تعتمد على الحيوانات.", "مثل الأسود."] },
+    { h: "القوارت", i: ["تأكل النباتات والحيوانات معاً.", "مثل الدببة."] } ] },
+  { t: "list", h: "كيف تعتمد المخلوقات على بعضها", i: ["في الغذاء: النباتات (منتجات) ← الحيوانات (مستهلكات) ← المحللات.", "في الطاقة: تنتقل من الشمس إلى النباتات، ثم إلى الحيوانات، ثم تعود إلى التربة عبر المحللات."] },
+  { t: "note", v: "من أسئلة المراجعة: الحيوان الذي يصطاد غيره ليأكله يسمى مفترساً. التمساح آكل لحوم يعيش في نظام بيئي رطب، والجمل مستهلك يعيش في نظام بيئي صحراوي. المنتجات تحصل على الطاقة من الشمس." }
+ ],
+ keys: [["النظام البيئي", "مجموعة المخلوقات الحية والأشياء غير الحية التي تتشارك في بيئة معينة ويوجد بينها تفاعل."], ["الموطن", "مكان يعيش فيه المخلوق الحي ويجد فيه حاجاته الأساسية."], ["السلسلة الغذائية", "سلسلة من المخلوقات الحية يعتمد فيها الواحد على الآخر في تغذيته."], ["المنتج", "مخلوق حي يصنع غذاءه بنفسه."], ["المستهلك", "مخلوق حي يتغذى على مخلوقات حية أخرى."], ["المحللات", "مخلوقات حية تحلل أجسام الحيوانات والنباتات الميتة."], ["الشبكة الغذائية", "عدد من السلاسل الغذائية المتشابكة."], ["آكلات الأعشاب", "مخلوقات حية تعتمد في غذائها على النباتات، مثل الأرانب."], ["آكلات اللحوم", "مخلوقات حية تعتمد في غذائها على الحيوانات، مثل الأسود."], ["القوارت", "مخلوقات حية تتغذى على النباتات والحيوانات معاً، مثل الدببة."]],
+ acts: [
+  { type: "sort", title: "منتج أم مستهلك أم محلل؟", b: ["منتج", "مستهلك", "محلل"], items: [["النباتات", 0], ["الأرنب", 1], ["البكتيريا", 2], ["الأسد", 1], ["الديدان", 2], ["الدب", 1]] },
+  { type: "sort", title: "ماذا يأكل كل حيوان؟", b: ["آكل أعشاب", "آكل لحوم", "قارت"], items: [["الأرنب", 0], ["الأسد", 1], ["الدب", 2]] },
+  { type: "order", title: "رتبي مسار الطاقة في النظام البيئي", items: ["الشمس", "النباتات", "الحيوانات", "المحللات"] },
+  { type: "tf", title: "صح أم خطأ؟", items: [["النظام البيئي يضم المخلوقات الحية فقط.", false, "يضم أيضاً أشياء غير حية مثل التربة والماء والشمس."], ["المنتج هو أول مخلوق في السلسلة الغذائية.", true, "مثل النباتات التي تصنع غذاءها بنفسها."], ["الشبكة الغذائية سلسلة غذائية واحدة فقط.", false, "هي عدد من السلاسل الغذائية المتشابكة."], ["البركة الصغيرة يمكن أن تكون نظاماً بيئياً.", true, "قد يكون النظام البيئي صغيراً كبركة ماء أو جذع شجرة."]] }
+ ] },
+/* ---------------------------------------------------------------- 6 */
+6: { u: 2, title: "التكيف", art: "🐪 🦔 🌵", blocks: [
+  { t: "def", k: "التكيف", v: "تركيب أو سلوك يساعد المخلوق الحي على البقاء حياً في البيئة. خلق الله سبحانه وتعالى لكل مخلوق حي تراكيب وسلوكيات تساعده على البقاء في بيئته." },
+  { t: "chips", h: "أنواع التكيف", i: ["غذائي", "حركي", "وقائي", "سلوكي مثل التخفي والهجرة"] },
+  { t: "list", h: "أمثلة على التكيف في الحيوانات", i: ["<b>الجمل:</b> خفّان يساعدانه على المشي على الرمال دون الغوص، وشفة مشقوقة لتناول النباتات الصحراوية ذات الأشواك، وقدرة على تحمل العطش ونقص الماء.", "<b>الدب والأسد:</b> مخالب حادة للصيد.", "<b>الحصان:</b> أضراس لمضغ الطعام.", "<b>القنفذ:</b> أشواك حادة تحميه من الأعداء.", "<b>التخفي:</b> بعض الحيوانات تتخذ لون وشكل البيئة التي تعيش فيها لتختفي عن الأعداء، مثل الثعبان."] },
+  { t: "cols", h: "تكيفات الصحراء", c: [
+    { h: "النباتات الصحراوية", i: ["جذور ممتدة لامتصاص أكبر كمية من ماء المطر.", "سيقان وأوراق تخزن الماء.", "أشواك وأوراق إبرية تحميها من الحيوانات العطشى."] },
+    { h: "الحيوانات الصحراوية", i: ["تكيفات لتقليل فقد الماء.", "تحمل الحرارة.", "العثور على الغذاء المناسب."] } ] },
+  { t: "cols", h: "تكيفات البحار والمحيطات", c: [
+    { h: "النباتات البحرية", i: ["بعض الأعشاب البحرية فيها أكياس هوائية لتطفو على سطح الماء وتحصل على ضوء الشمس."] },
+    { h: "الحيوانات البحرية", i: ["الزعانف للتحرك في الماء، مثل الدولفين.", "بعضها يهاجر من بيئة فقيرة الغذاء أو باردة إلى بيئة دافئة أو غنية بالغذاء.", "بعض الحيوانات العميقة فيها بقع ضوء تصدر ضوءاً لتضليل فرائسها."] } ] },
+  { t: "note", v: "من أسئلة المراجعة: الثعلب القطبي يعيش في القطب الشمالي وفروه السميك تكيف مع البرد الشديد. الحيوانات تهاجر تجنباً للطقس البارد. الصبار ساقه مغطاة بطبقة شمعية، ولا يُعدّ من تكيفات النباتات الصحراوية أن تكون أوراقها كبيرة رقيقة." }
+ ],
+ keys: [["التكيف", "تركيب أو سلوك يساعد المخلوق الحي على البقاء حياً في البيئة."], ["التخفي", "أن يتخذ الحيوان لون وشكل البيئة التي يعيش فيها ليختفي عن الأعداء."], ["الهجرة", "انتقال بعض الحيوانات من بيئة فقيرة الغذاء أو باردة إلى بيئة دافئة أو غنية بالغذاء."]],
+ acts: [
+  { type: "match", title: "صلي كل حيوان بتكيفه", pairs: [["الجمل", "خفّان للمشي على الرمال"], ["القنفذ", "أشواك حادة تحميه من الأعداء"], ["الحصان", "أضراس لمضغ الطعام"], ["الأسد", "مخالب حادة للصيد"], ["الدولفين", "زعانف للتحرك في الماء"], ["الثعلب القطبي", "فرو سميك للجو شديد البرودة"]] },
+  { type: "sort", title: "تكيفات الصحراء أم البحر؟", b: ["الصحراء", "البحر"], items: [["جذور ممتدة", 0], ["أكياس هوائية", 1], ["أوراق إبرية", 0], ["زعانف", 1], ["بقع ضوء", 1], ["سيقان تخزن الماء", 0]] },
+  { type: "tf", title: "صح أم خطأ؟", items: [["الثعبان يتخفى باتخاذ لون البيئة التي يعيش فيها.", true, "التخفي تكيف سلوكي يحمي الحيوان من الأعداء."], ["الأشواك الحادة تحمي القنفذ من أعدائه.", true, "هذا تكيف وقائي."], ["الأعشاب البحرية تغوص إلى القاع لتصنع غذاءها.", false, "فيها أكياس هوائية لتطفو على السطح وتحصل على ضوء الشمس."], ["كل المخلوقات الحية تعيش في البيئة نفسها بالتراكيب نفسها.", false, "لكل مخلوق تراكيب وسلوكيات تناسب بيئته."]] }
+ ] },
+/* ---------------------------------------------------------------- 7 */
+7: { u: 2, title: "المخلوقات الحية تغيّر بيئاتها", art: "🕷️ 🐦 🌳", blocks: [
+  { t: "list", h: "المخلوقات الحية تغيّر بيئتها لتلبية حاجاتها", i: ["العنكبوت يصطاد الحشرات في شباكه.", "الطيور تبني أعشاشها لتأوي صغارها.", "النباتات تمتص الماء من التربة.", "هذه الأعمال تغيّر البيئة تغييراً بسيطاً."] },
+  { t: "list", h: "البكتيريا والفطريات تحدث تغييرات كبيرة", i: ["تحلل الأوراق والأشجار والمواد الميتة.", "تحوّلها إلى أملاح معدنية تُضاف إلى التربة وتشكل سماداً يساعد النباتات على النمو."] },
+  { t: "def", k: "الموارد", v: "مثل: الغذاء، الماء، الهواء، المكان، ضوء الشمس. بعض الموارد محدودة، لذلك يحدث التنافس بين المخلوقات للحصول عليها." },
+  { t: "cols", h: "الإنسان وتغيير بيئته", c: [
+    { h: "تغييرات مفيدة", i: ["زراعة الأشجار: تنقي الهواء، وتوفر مأوى للحيوانات، وتساعد جذورها في الحفاظ على التربة."] },
+    { h: "تغييرات ضارة", i: ["<b>التلوث:</b> إدخال مواد ضارة إلى الماء والهواء والتربة. السيارات تلوث الهواء، والنفايات تلوث الماء والتربة.", "<b>إزالة الغابات والاحتطاب:</b> قطع الأشجار يقضي على المواطن الطبيعية ويعرض بعض المخلوقات للانقراض، ويؤدي إلى انجراف التربة والفيضانات.", "<b>إحداث التنافس:</b> إدخال نباتات أو حيوانات جديدة يجعلها تتنافس مع المخلوقات الأصلية على الموارد."] } ] },
+  { t: "cols", h: "كيف يحمي الإنسان بيئته؟", c: [
+    { h: "الترشيد", i: ["استهلاك أقل كمية ممكنة من الموارد."] },
+    { h: "التدوير", i: ["صنع منتجات جديدة من مواد قديمة."] },
+    { h: "إعادة الاستخدام", i: ["استخدام الشيء أكثر من مرة."] } ] },
+  { t: "list", h: "أمثلة عملية لحماية البيئة", i: ["زراعة الأشجار: تنقي الهواء، وتوفر مأوى للحيوانات، وتحمي التربة من الانجراف.", "نقل النفايات بطرق صحيحة لتجنب التلوث."] }
+ ],
+ keys: [["الموارد", "مثل الغذاء والماء والهواء والمكان وضوء الشمس."], ["التلوث", "إدخال مواد ضارة إلى الماء أو الهواء أو التربة."], ["الترشيد", "استهلاك أقل كمية ممكنة من الموارد."], ["التدوير", "صنع منتجات جديدة من مواد قديمة."], ["إعادة الاستخدام", "استخدام الشيء أكثر من مرة."]],
+ acts: [
+  { type: "sort", title: "تغيير مفيد أم ضار؟", b: ["مفيد للبيئة", "ضار بالبيئة"], items: [["زراعة الأشجار", 0], ["التلوث", 1], ["إزالة الغابات", 1], ["نقل النفايات بطرق صحيحة", 0], ["إدخال نباتات جديدة تنافس الأصلية", 1]] },
+  { type: "match", title: "صلي الطريقة بمعناها", pairs: [["الترشيد", "استهلاك أقل كمية ممكنة من الموارد"], ["التدوير", "صنع منتجات جديدة من مواد قديمة"], ["إعادة الاستخدام", "استخدام الشيء أكثر من مرة"], ["التلوث", "إدخال مواد ضارة إلى البيئة"]] },
+  { type: "tf", title: "صح أم خطأ؟", items: [["الطيور تغيّر بيئتها عندما تبني أعشاشها.", true, "هذا تغيير بسيط لتلبية حاجتها إلى مأوى."], ["البكتيريا والفطريات تحوّل المواد الميتة إلى أملاح معدنية.", true, "فتصبح سماداً يساعد النباتات على النمو."], ["قطع الأشجار لا يؤثر في الحيوانات.", false, "يقضي على المواطن الطبيعية ويعرّض بعضها للانقراض."], ["الإنسان أكثر المخلوقات تأثيراً في البيئة.", true, "ويحدث تغييرات مفيدة وضارة."]] }
+ ] },
+/* ---------------------------------------------------------------- 8 */
+8: { u: 2, title: "تغيّرات تؤثر في المخلوقات الحية", art: "🌊 🔥 🏜️", blocks: [
+  { t: "cols", h: "الكوارث الطبيعية وتأثيرها", c: [
+    { h: "الفيضان", i: ["يحدث عندما يغطي الماء الأرض نتيجة الأمطار الغزيرة أو العواصف.", "يؤدي إلى انجراف التربة والنباتات، وفقدان الحيوانات لمواطنها."] },
+    { h: "الجفاف", i: ["يحدث عند انحباس الأمطار لفترة طويلة، فيجف الماء في الأنهار والبحيرات وتجف التربة.", "يؤدي إلى موت المخلوقات الحية بسبب نقص الماء."] },
+    { h: "الحرائق", i: ["قد تحدث نتيجة الجفاف أو صعقة كهربائية للأراضي الجافة.", "تموت النباتات وتُدمَّر مواطن الحيوانات، ويلوث دخان الحرائق الهواء ويزيد من انتشار الأمراض."] },
+    { h: "الأمراض", i: ["البكتيريا والفطريات تسبب موت المخلوقات عند انتشارها في البيئة."] } ] },
+  { t: "list", h: "كيف تستجيب المخلوقات الحية للتغيرات؟", i: ["بعض الحيوانات تهاجر بحثاً عن مواطن جديدة.", "بعض الحيوانات تتكيف للبقاء: الضفادع والأسماك قد تدفن نفسها في الطين أثناء الجفاف وتدخل في بيات طويل دون أكل، وتخرج عند عودة الرطوبة.", "بعض الحيوانات تلجأ إلى الصيد ليلاً إذا نقص غذاؤها.", "النباتات غالباً تتعرض للموت لأنها لا تستطيع الانتقال من مكان إلى آخر."] },
+  { t: "def", k: "التهديد بالانقراض", v: "يصبح المخلوق الحي مهدداً بالانقراض إذا لم يستطع الهجرة أو التكيف. ويشير ذلك إلى أن عدد أفراد النوع قليل جداً." },
+  { t: "list", h: "كيف يساهم الإنسان في تهديد الأنواع؟", i: ["<b>الصيد الجائر:</b> مثل طائر الحبارى وغزال الردم.", "<b>تدهور البيئة الطبيعية:</b> بسبب الرعي الجائر والتوسع الزراعي والتطور العمراني."] },
+  { t: "note", v: "من أسئلة المراجعة: الجفاف سببه عدم هطول الأمطار فترة طويلة. الفطريات لا تُعدّ كارثة طبيعية، أما حرائق الغابات والفيضان والجفاف فكوارث طبيعية." }
+ ],
+ keys: [["الفيضان", "يغطي الماء الأرض نتيجة الأمطار الغزيرة أو العواصف."], ["الجفاف", "انحباس الأمطار لفترة طويلة فتجف الأنهار والبحيرات والتربة."], ["التهديد بالانقراض", "أن يكون عدد أفراد النوع قليلاً جداً لأنه لم يستطع الهجرة أو التكيف."], ["الصيد الجائر", "صيد مفرط يهدد بعض الأنواع، مثل الحبارى وغزال الردم."]],
+ acts: [
+  { type: "match", title: "صلي كل كارثة بأثرها", pairs: [["الفيضان", "انجراف التربة والنباتات وفقدان الحيوانات لمواطنها"], ["الجفاف", "موت المخلوقات الحية بسبب نقص الماء"], ["الحرائق", "موت النباتات وتلوث الهواء بالدخان"], ["الأمراض", "موت المخلوقات عند انتشار البكتيريا والفطريات"]] },
+  { type: "sort", title: "كيف تستجيب الحيوانات للتغيّر؟", b: ["تهاجر", "تتكيف للبقاء"], items: [["تبحث عن مواطن جديدة", 0], ["تدفن نفسها في الطين أثناء الجفاف", 1], ["تصطاد ليلاً إذا نقص غذاؤها", 1], ["تنتقل من بيئة فقيرة الغذاء إلى بيئة غنية", 0]] },
+  { type: "tf", title: "صح أم خطأ؟", items: [["النباتات غالباً تموت عند التغيرات الكبيرة لأنها لا تستطيع الانتقال.", true, "النباتات لا تنتقل من مكان إلى آخر."], ["الرعي الجائر يساهم في تهديد الأنواع.", true, "فهو يؤدي إلى تدهور البيئة الطبيعية."], ["يصبح المخلوق مهدداً بالانقراض إذا زادت أعداده كثيراً.", false, "التهديد يعني أن عدد أفراد النوع قليل جداً."]] }
+ ] },
+/* ---------------------------------------------------------------- 9 */
+9: { u: 3, title: "تغيّرات الأرض الفجائية", art: "🌋 🏔️ 🌍", blocks: [
+  { t: "def", k: "الزلازل", v: "حركة فجائية لصخور القشرة الأرضية. يمكن للزلازل أن تغير معالم سطح الأرض في لحظات." },
+  { t: "steps", h: "سبب حدوث الزلزال", i: ["تتحرك القشرة الأرضية، وهي الطبقة الخارجية للأرض، وتتكون من صفائح صخرية.", "هذه الصفائح تبدو ثابتة لكنها تتحرك وتنزلق بعضها فوق بعض.", "عند انزلاقها يضغط بعضها على بعض وتتكون تشققات في القشرة.", "هذا الضغط يؤدي إلى تكسر الصخور وحدوث الزلزال."] },
+  { t: "list", h: "أثر الزلازل", i: ["تهتز الأرض وتنتقل هذه الاهتزازات إلى سطح الأرض.", "تختلف قوة الزلازل؛ بعضها ضعيف يمكن الشعور به فقط.", "وبعضها قوي قد يسبب تشققات في الطرق أو انهيار المباني والجسور."] },
+  { t: "chips", h: "طبقات الأرض", i: ["القشرة", "الستار", "اللب"] },
+  { t: "def", k: "الصهارة", v: "صخور مصهورة في بعض أجزاء القشرة والستار." },
+  { t: "def", k: "البراكين", v: "تندفع الصهارة أحياناً من باطن الأرض إلى السطح وتكسر الصخور، فتتكون فتحات في القشرة تسمى البراكين." },
+  { t: "def", k: "اللابة", v: "الصهارة عندما تصل إلى السطح. يصاحب تدفقها خروج قطع من الصخور والغازات والرماد." },
+  { t: "list", h: "آثار البراكين", i: ["أحياناً تتدفق اللابة ببطء، فتتكون جبال بركانية يكبر حجمها شيئاً فشيئاً.", "أحياناً تنفجر الصخور المنصهرة بسرعة، فيدمَّر جزء كبير من الجبل البركاني.", "ثوران البراكين قد يسبب تدمير المباني وأضراراً كبيرة للمخلوقات الحية.", "في المملكة العربية السعودية أكثر من ٤٠٠ بركان غير نشط، مثل: جبل النار في حرة بحط، وبركان حرة الشاقة، وبركان جبل القدر."] },
+  { t: "def", k: "انزلاق التربة", v: "يحدث عندما تضعف الأمطار الغزيرة أو الثلوج المنصهرة تماسك التربة، فتصبح عرضة للانزلاقات والانهيارات." },
+  { t: "list", h: "طرق الوقاية من انزلاق التربة", i: ["بناء مسطحات على السفوح الجبلية لتثبيت الصخور والتربة والمياه.", "زراعة النباتات لتثبيت التربة ومنع انجرافها.", "بناء جدران لمنع انزلاق التربة إلى أسفل الجبال.", "الهدف: حماية السكان وضمان العيش بأمان على السفوح الجبلية وما حولها."] }
+ ],
+ keys: [["الزلازل", "حركة فجائية لصخور القشرة الأرضية."], ["القشرة", "الطبقة الخارجية للأرض، وتتكون من صفائح صخرية."], ["الصهارة", "صخور مصهورة في القشرة والستار."], ["البراكين", "فتحات في القشرة تندفع منها الصهارة."], ["اللابة", "الصهارة عندما تصل إلى سطح الأرض."]],
+ acts: [
+  { type: "match", title: "صلي المصطلح بمعناه", pairs: [["الزلزال", "حركة فجائية لصخور القشرة الأرضية"], ["الصهارة", "صخور مصهورة في القشرة والستار"], ["اللابة", "الصهارة عندما تصل إلى السطح"], ["البركان", "فتحة في القشرة تندفع منها الصهارة"]] },
+  { type: "order", title: "رتبي طبقات الأرض من الخارج إلى الداخل", items: ["القشرة", "الستار", "اللب"] },
+  { type: "order", title: "رتبي خطوات حدوث الزلزال", items: ["تتحرك صفائح القشرة وتنزلق", "يضغط بعضها على بعض وتتكون تشققات", "تتكسر الصخور", "تهتز الأرض"] },
+  { type: "tf", title: "صح أم خطأ؟", items: [["الزلزال حركة بطيئة جداً لصخور القشرة.", false, "الزلزال حركة فجائية."], ["تُعدّ زراعة النباتات من طرق الوقاية من انزلاق التربة.", true, "تثبّت التربة وتمنع انجرافها."], ["في المملكة أكثر من ٤٠٠ بركان غير نشط.", true, "مثل جبل النار وحرة الشاقة وجبل القدر."], ["يصاحب تدفق اللابة خروج الصخور والغازات والرماد.", true, "وهذا ما يحدث عند ثوران البركان."]] }
+ ] },
+/* ---------------------------------------------------------------- 10 */
+10: { u: 3, title: "التجوية والتعرية", art: "🪨 💨 🏜️", blocks: [
+  { t: "def", k: "التجوية", v: "عملية تفتت الصخور إلى أجزاء أصغر. هذه الأجزاء تتحطم أكثر لتصبح حبيبات صغيرة تكوّن جزءاً من التربة. تحدث التجوية عادة ببطء شديد، وقد تحتاج الصخور ملايين السنين لتتفكك." },
+  { t: "cols", h: "عوامل التجوية", c: [
+    { h: "الماء", i: ["مياه الأمطار والثلوج المنصهرة تتخلل شقوق الصخور.", "عندما يتجمد الماء داخل الشقوق يزيد من تشقق الصخور.", "عند ذوبان الماء تتكرر العملية، فتتفتت الصخور تدريجياً."] },
+    { h: "المخلوقات الحية", i: ["نمو النباتات في شقوق الصخور يسبب تفككها.", "تحرك الحيوانات على الأرض يكشف الصخور المدفونة، فتصبح عرضة للتجوية."] } ] },
+  { t: "def", k: "التعرية", v: "عملية نقل الفتات الصخري الناتج عن التجوية إلى أماكن أخرى. تعمل التجوية والتعرية معاً وببطء على تغيير سطح الأرض." },
+  { t: "cols", h: "ينتقل الفتات الصخري بواسطة", c: [
+    { h: "المياه", i: ["مياه الأنهار والسيول والأمواج البحرية تحمل الفتات الصخري ليترسب في أماكن جديدة."] },
+    { h: "الرياح", i: ["تنقل الحبيبات الصغيرة من الرمل أو الصخر وتترسب لتشكل الكثبان الرملية.", "الكثبان الرملية من الظواهر التي تميز الصحراء."] } ] },
+  { t: "def", k: "الترسيب", v: "عملية تجمّع فتات الصخور في أماكن مختلفة." },
+  { t: "note", v: "من أسئلة المراجعة: التجوية والتعرية والترسيب عمليات تحدث ببطء شديد ويصعب ملاحظتها، أما انفجار البراكين فعملية سريعة. الضوء ليس من عوامل التجوية." }
+ ],
+ keys: [["التجوية", "تفتت الصخور إلى أجزاء أصغر."], ["التعرية", "نقل الفتات الصخري الناتج عن التجوية."], ["الترسيب", "تجمّع فتات الصخور في أماكن مختلفة."], ["الكثبان الرملية", "تتشكل من حبيبات تنقلها الرياح وتترسب، وتميز الصحراء."]],
+ acts: [
+  { type: "order", title: "رتبي كيف يفتت الماء الصخور", items: ["يتخلل الماء شقوق الصخور", "يتجمد الماء داخل الشقوق فيزيد التشقق", "يذوب الماء وتتكرر العملية", "تتفتت الصخور تدريجياً"] },
+  { type: "match", title: "صلي العملية بمعناها", pairs: [["التجوية", "تفتت الصخور إلى أجزاء أصغر"], ["التعرية", "نقل الفتات الصخري إلى أماكن أخرى"], ["الترسيب", "تجمّع فتات الصخور في أماكن مختلفة"], ["الكثبان الرملية", "تتكون من حبيبات تنقلها الرياح"]] },
+  { type: "sort", title: "عملية بطيئة أم سريعة؟", b: ["بطيئة", "سريعة"], items: [["التجوية", 0], ["التعرية", 0], ["الترسيب", 0], ["انفجار البراكين", 1]] },
+  { type: "tf", title: "صح أم خطأ؟", items: [["الصخور ثابتة لا تتغير أبداً.", false, "الصخور الكبيرة تتفتت إلى أجزاء أصغر بالتجوية."], ["نمو النباتات في شقوق الصخور يسبب تفككها.", true, "وهذا من عوامل التجوية."], ["الرياح تنقل حبيبات الرمل وتشكل الكثبان.", true, "الكثبان الرملية تميز الصحراء."]] }
+ ] },
+/* ---------------------------------------------------------------- 11 */
+11: { u: 3, title: "التربة", art: "🟤 🌾 🪱", blocks: [
+  { t: "list", h: "كيف تتكون التربة؟", i: ["تبدأ التربة بالتكوّن من عمليات التجوية التي تكسر الصخور وتفتتها.", "يتجمع الفتات الصخري ويختلط بالمخلوقات الحية المتحللة.", "مع مرور الزمن تتكون طبقات التربة."] },
+  { t: "steps", h: "طبقات التربة (من الأعلى إلى الأسفل)", i: ["<b>الطبقة السطحية:</b> ذات لون داكن، وتحتوي على معظم المعادن والدبال.", "<b>الطبقة تحت السطحية:</b> لونها أفتح، وتحتوي على كمية أقل من الدبال.", "<b>الطبقة الصخرية:</b> تقع أسفل الطبقتين السابقتين."] },
+  { t: "fact", v: "تحتاج التربة إلى فترة زمنية طويلة، فقد يستغرق تكوين ١ سم من التربة أكثر من ١٠٠٠ سنة. لذلك يسعى الناس للحفاظ على سلامتها بإضافة المعادن ومادة الدبال إليها." },
+  { t: "cols", h: "لون التربة", c: [
+    { h: "بنية داكنة أو سوداء", i: ["التربة الغنية بالدبال، وهي أفضل أنواع التربة لنمو النباتات."] },
+    { h: "بيضاء", i: ["التربة الناتجة من الصخور الجيرية."] },
+    { h: "حمراء", i: ["التربة الغنية بالحديد."] } ] },
+  { t: "cols", h: "نسيج التربة (حجم حبات التربة)", c: [
+    { h: "الرملية", i: ["حبيبات كبيرة.", "تحتفظ بالقليل من الماء."] },
+    { h: "الغرينية", i: ["حبيبات أصغر من الرمل."] },
+    { h: "الطينية", i: ["حبيبات أصغر من الغرينية.", "تحتفظ بالكثير من الماء."] },
+    { h: "الطفلية", i: ["مزيج من الأنواع الثلاثة السابقة.", "مناسبة لنمو العديد من النباتات لأنها ليست رطبة جداً ولا جافة جداً."] } ] },
+  { t: "list", h: "أهمية التربة", i: ["التربة مورد طبيعي ضروري للإنسان والمخلوقات الحية.", "من دون التربة لا تنمو معظم النباتات، ولا يتوفر الغذاء للإنسان والحيوان.", "لا يمكن الحصول على القطن لصناعة الملابس أو الخشب للبناء والأثاث.", "لا يمكن استخدام الأعشاب في صناعة الأدوية."] },
+  { t: "chips", h: "طرق المحافظة على التربة", i: ["زراعتها ومنع تعريتها", "المحافظة على نظافتها", "إضافة الأسمدة ليستفيد النبات من عناصرها"] },
+  { t: "note", v: "من أسئلة المراجعة: الحيوانات تفتت التربة فتسمح بدخول الهواء والماء. لمعرفة نسيج التربة نلاحظ حجم الفتات الذي تتكون منه. الدبال خليط من بقايا مخلوقات حية بعد موتها وتحللها، واستخدامه مثال على التدوير." }
+ ],
+ keys: [["نسيج التربة", "يصف حجم حبات التربة والقطع الصخرية فيها."], ["الدبال", "خليط من بقايا مخلوقات حية بعد موتها وتحللها، وتحتويه الطبقة السطحية."], ["التربة الطفلية", "مزيج من الرملية والغرينية والطينية، مناسبة لنمو كثير من النباتات."], ["الطبقة السطحية", "طبقة داكنة تحتوي على معظم المعادن والدبال."]],
+ acts: [
+  { type: "order", title: "رتبي طبقات التربة من الأعلى إلى الأسفل", items: ["الطبقة السطحية", "الطبقة تحت السطحية", "الطبقة الصخرية"] },
+  { type: "match", title: "صلي نوع التربة بوصفها", pairs: [["الرملية", "حبيبات كبيرة وتحتفظ بالقليل من الماء"], ["الغرينية", "حبيبات أصغر من الرمل"], ["الطينية", "حبيبات أصغر من الغرينية وتحتفظ بالكثير من الماء"], ["الطفلية", "مزيج من الأنواع الثلاثة"]] },
+  { type: "match", title: "صلي لون التربة بأصلها", pairs: [["بنية داكنة أو سوداء", "غنية بالدبال"], ["بيضاء", "من الصخور الجيرية"], ["حمراء", "غنية بالحديد"]] },
+  { type: "tf", title: "صح أم خطأ؟", items: [["تتكون التربة بعد عمليات التجوية.", true, "التجوية تفتت الصخور فتتكون التربة."], ["تتكون التربة في يوم واحد.", false, "قد يحتاج تكوين ١ سم منها إلى أكثر من ١٠٠٠ سنة."], ["التربة الرملية تحتفظ بالكثير من الماء.", false, "الطينية هي التي تحتفظ بالكثير من الماء."], ["من دون التربة لا تنمو معظم النباتات.", true, "ولا يتوفر الغذاء للإنسان والحيوان."]] }
+ ] },
+/* ---------------------------------------------------------------- 12 */
+12: { u: 3, title: "الأحافير والوقود الأحفوري", art: "🦴 🛢️ ☀️", blocks: [
+  { t: "def", k: "الأحفورة", v: "بقايا أو آثار لمخلوقات حية عاشت في الماضي البعيد." },
+  { t: "chips", h: "تشمل الأحافير", i: ["الأصداف", "العظام", "أوراق النباتات", "آثار الأقدام"] },
+  { t: "cols", h: "طرق تكوّن الأحافير", c: [
+    { h: "الطبعات", i: ["تترك المخلوقات الحية آثاراً أو طبعات في مواد لينة مثل الطين.", "مع مرور الزمن تتصلب هذه المواد وتتحول إلى صخور تحفظ هذه الطبعات."] },
+    { h: "الأحافير الصخرية", i: ["تحتفظ بعض الأحافير بأجسام المخلوقات كاملة، مثل: الكهرمان أو المواد البترولية، والجليد كما في أحفورة الماموث، والرسوبيات التي تتحول إلى صخر رسوبي."] },
+    { h: "القوالب والنماذج", i: ["<b>القالب:</b> تجويف فارغ في الصخر على شكل المخلوق الحي، يتكون عندما يذوب الصدف داخل الفراغ.", "<b>النموذج:</b> يتكون إذا تسربت المعادن الذائبة إلى القالب وتصلبت، لتأخذ شكل المخلوق نفسه."] } ] },
+  { t: "def", k: "الوقود الأحفوري", v: "مادة تُحرق للحصول على الطاقة: للتدفئة، وتشغيل السيارات والطائرات، وتوليد الكهرباء." },
+  { t: "list", h: "أنواعه ومصدره", i: ["الفحم الحجري، والنفط، والغاز الطبيعي.", "تكونت من بقايا النباتات والحيوانات التي عاشت قبل ملايين السنين.", "يستخرجها الإنسان من باطن الأرض."] },
+  { t: "cols", h: "الموارد المتجددة وغير المتجددة", c: [
+    { h: "موارد متجددة", i: ["يمكن تعويضها أو استعمالها مرة أخرى بسهولة.", "مثل: النباتات والحيوانات والماء والهواء."] },
+    { h: "موارد غير متجددة", i: ["لا يمكن تعويضها بسهولة.", "مثل الوقود الأحفوري، لأنه يحتاج إلى ملايين السنين ليتكوّن."] } ] },
+  { t: "list", h: "مصادر الطاقة المتجددة", i: ["الطاقة الشمسية، والمياه الجارية، والرياح، والحرارة الجوفية، والوقود الحيوي.", "يمكن تعويضها بسرعة.", "تُستخدم في توليد الكهرباء، وتشغيل المصانع والآلات والسيارات والطائرات، والتدفئة."] },
+  { t: "fact", v: "مهما كان مصدر الطاقة، يجب المحافظة عليه وعدم الإسراف في استهلاكه." }
+ ],
+ keys: [["الأحفورة", "بقايا أو آثار لمخلوقات حية عاشت في الماضي البعيد."], ["القالب", "تجويف فارغ في الصخر على شكل المخلوق الحي."], ["النموذج", "يتكون إذا تسربت المعادن الذائبة إلى القالب وتصلبت."], ["الوقود الأحفوري", "مادة تُحرق للحصول على الطاقة: الفحم الحجري والنفط والغاز الطبيعي."], ["الموارد المتجددة", "يمكن تعويضها أو استعمالها مرة أخرى بسهولة."], ["الموارد غير المتجددة", "لا يمكن تعويضها بسهولة، مثل الوقود الأحفوري."]],
+ acts: [
+  { type: "sort", title: "متجدد أم غير متجدد؟", b: ["متجدد", "غير متجدد"], items: [["الماء", 0], ["النفط", 1], ["الرياح", 0], ["الفحم الحجري", 1], ["الطاقة الشمسية", 0], ["الغاز الطبيعي", 1], ["النباتات", 0]] },
+  { type: "match", title: "صلي المصطلح بمعناه", pairs: [["الأحفورة", "بقايا أو آثار لمخلوقات عاشت في الماضي البعيد"], ["القالب", "تجويف فارغ في الصخر على شكل المخلوق"], ["النموذج", "يتكون عندما تتسرب المعادن الذائبة إلى القالب وتتصلب"], ["الوقود الأحفوري", "مادة تُحرق للحصول على الطاقة"]] },
+  { type: "tf", title: "صح أم خطأ؟", items: [["يتكوّن الوقود الأحفوري من بقايا نباتات وحيوانات عاشت قبل ملايين السنين.", true, "ولذلك يحتاج إلى ملايين السنين ليتكوّن."], ["الوقود الأحفوري مورد متجدد.", false, "هو مورد غير متجدد."], ["الطبعات نوع من الأحافير.", true, "تتكون في مواد لينة مثل الطين ثم تتصلب."], ["يمكن الإسراف في استهلاك الطاقة المتجددة.", false, "مهما كان مصدر الطاقة يجب المحافظة عليه وعدم الإسراف."]] }
+ ] }
+};
+
+/* بنك الأسئلة: [رقم الدرس، السؤال، الخيارات، رقم الإجابة الصحيحة، التفسير، 1 = من الاختبارات المركزية في الملف] */
+const QS = [
+/* درس 1 */
+[1,"وحدة بناء أجسام جميع المخلوقات الحية هي:",["الهواء","الغذاء","الماء","الخلايا"],3,"أجسام المخلوقات الحية تتكوّن من خلايا، وهي الوحدات البنائية الأساسية.",1],
+[1,"أي مما يأتي يحتاج إليه جميع المخلوقات الحية لتعيش؟",["النار","الصخور","الماء","ثاني أكسيد الكربون"],2,"يحتاج المخلوق الحي إلى الماء لتفكيك الطعام ونقله داخل الجسم.",1],
+[1,"أي مما يأتي يعد من المخلوقات الحية؟",["الرمل","النبات","الصخرة","ضوء الشمس"],1,"النبات ينمو ويستجيب ويتكاثر، أما الرمل والصخرة وضوء الشمس فأشياء غير حية.",1],
+[1,"أي العبارات الآتية تصف ما تحتاج إليه الحيوانات؟",["المكان، التربة، الماء، الرياح","المكان، الماء، الغذاء، الأكسجين","الغذاء، الأكسجين، التربة، الأمطار","الغذاء، الماء، ثاني أكسيد الكربون، المكان"],1,"تحتاج الحيوانات إلى الغذاء والماء والأكسجين ومكان للعيش.",1],
+[1,"فيم تتشابه الحيوانات والنباتات؟",["كلاهما من المخلوقات الحية","كلاهما يتحركان","كلاهما يصنع غذاءه بنفسه","كلاهما يحتاج إلى غاز ثاني أكسيد الكربون"],0,"النباتات والحيوانات كلاهما ينمو ويستجيب ويتكاثر، فكلاهما مخلوق حي.",1],
+[1,"يلتقط طائر الديدان ليأكلها. ما الذي يدل على أنه مخلوق حي؟",["يتغذى على مخلوقات حية أخرى","يشرب الماء","يضع البيض","يعيش مع طيور أخرى"],0,"تحتاج المخلوقات الحية إلى الغذاء للحصول على الطاقة.",1],
+[1,"تتغير المخلوقات الحية مع تقدم العمر وتصبح أكثر شبهاً بآبائها. ما اسم هذا التغير؟",["الاستجابة","التكاثر","النمو","التنفس"],2,"النمو هو التغير الذي يحدث مع تقدم العمر."],
+[1,"الطائر يطير بعيداً عند رؤية قطة. هذا مثال على:",["النمو","الاستجابة","التكاثر","الخلايا"],1,"الاستجابة هي قدرة المخلوق الحي على التفاعل مع ما يحيط به."],
+[1,"أي مما يأتي لا يُعدّ من الأشياء غير الحية؟",["الصخور","التربة","الماء","الأرنب"],3,"الأرنب مخلوق حي، أما الصخور والتربة والماء فأشياء غير حية."],
+[1,"لماذا لا نستطيع رؤية الخلايا بالعين المجردة؟",["لأنها صغيرة جداً","لأنها شفافة","لأنها داخل الماء","لأنها غير موجودة في النبات"],0,"الخلايا صغيرة جداً، ونحتاج إلى المجهر لرؤيتها."],
+[1,"تتكاثر النباتات، مثل شجرة الليمون، عن طريق:",["البيوض","البذور","المجهر","الجحور"],1,"النباتات تتكاثر بالبذور، والحيوانات تتكاثر بالبيوض."],
+/* درس 2 */
+[2,"ما الوظيفة الرئيسة لجذور النبات؟",["تغطي النبات باللون الأخضر","تمتص الماء والأملاح المعدنية","تنتج البذور","تمتص ضوء الشمس"],1,"الجذور تثبّت النبات وتمتص الماء والأملاح المعدنية.",1],
+[2,"أي أجزاء النبات يشكل قوام النبات وينقل الماء إلى أجزائه الأخرى؟",["الجذور","الأوراق","الساق","الأزهار"],2,"الساق يحمل أجزاء النبات وينقل الماء والأملاح من الجذور إلى الأوراق.",1],
+[2,"أي جزء من أجزاء النبات يقوم بتصنيع الغذاء؟",["الجذر","الساق","الزهرة","الورقة"],3,"الأوراق تصنع الغذاء بالبناء الضوئي.",1],
+[2,"ما اسم العملية التي تحوّل ضوء الشمس وثاني أكسيد الكربون والماء إلى سكريات؟",["التنفس","البناء الضوئي","التكاثر","التلقيح"],1,"تحدث هذه العملية في الأوراق وتنتج الأكسجين أيضاً."],
+[2,"أي النباتات الآتية له جذور وتدية؟",["البصل","القمح","الجزر","الشعير"],2,"الجذور الوتدية مثل الجزر والفجل، والليفية مثل البصل والقمح والشعير."],
+[2,"أي النباتات الآتية له ساق خشبية صلبة؟",["النعناع","البقدونس","الكرفس","النخيل"],3,"سيقان الأشجار والنخيل خشبية صلبة، أما النعناع والبقدونس والكرفس فسيقانها طرية غضة."],
+[2,"ما الغاز الذي تنتجه الأوراق وهو ضروري للحياة؟",["ثاني أكسيد الكربون","الأكسجين","الماء","الرماد"],1,"تنتج الأوراق الأكسجين الضروري للحياة."],
+[2,"أوراق شجر الأثل إبرية الشكل، أما أوراق شجر العنب فهي:",["إبرية","منبسطة","خشبية","وتدية"],1,"أشكال الأوراق: إبرية ومنبسطة."],
+[2,"أي مما يأتي ليس من أهمية الجذور؟",["تثبيت النبات في التربة","امتصاص الماء من التربة","تخزين الغذاء","صنع الغذاء بالبناء الضوئي"],3,"صنع الغذاء من وظيفة الأوراق وليس الجذور."],
+/* درس 3 */
+[3,"ما جزء النبات الذي ينتج البذور؟",["الأزهار","الساق","الأوراق","الجذور"],0,"الأزهار مصنع لإنتاج البذور.",1],
+[3,"ما الجنين؟",["جزء صغير من النبات","ساق تحت سطح الأرض","تركيب يصنع البذور","تركيب يصنع الغذاء"],0,"الجنين جزء صغير في البذرة يستمد غذاءه منها لينمو.",1],
+[3,"أي جزء من أجزاء النباتات الزهرية يحمل البذور؟",["الورقة","الساق","الجذر","الثمرة"],3,"تتكوّن الثمرة حول البذرة وتحمل البذور.",1],
+[3,"ما الذي يحدث للنباتات الزهرية إذا كان هناك عدد قليل من النحل؟",["تحمل وتنقل عدداً قليلاً من البذور إلى أماكن جديدة","تنتج قليلاً من الثمار","تتغذى حشرات أخرى على كثير من رحيق الأزهار","تنتج كثيراً من الثمار"],1,"النحل ينقل حبوب اللقاح بين الأزهار، فإذا قلّ النحل قلّت الثمار.",1],
+[3,"التركيب المسؤول عن صنع البذور في النبات هو:",["البويضة","الثمرة","الزهرة","الجنين"],2,"الزهرة جزء من النبات يكوّن البذور.",1],
+[3,"أي مما يأتي ليس من العوامل التي تحتاجها البذرة لتنمو؟",["الماء","الغذاء","درجة حرارة مناسبة","الصخور"],3,"تحتاج البذرة إلى الماء والغذاء ودرجة حرارة مناسبة."],
+[3,"بماذا تنتقل حبوب اللقاح؟",["الرياح والحشرات","الجذور","الصخور","الأسماك"],0,"تنتقل بالرياح وبالحشرات مثل النحل."],
+[3,"أي جزء في الزهرة يُنتج حبوب اللقاح؟",["الجزء الذكري","الجزء الأنثوي","الجذر","الثمرة"],0,"الجزء الذكري يُنتج حبوب اللقاح، والجزء الأنثوي يُنتج البويضات."],
+[3,"ما المرحلة التي تأتي بعد أن تنمو البذرة وتصبح نباتاً مكتمل النمو؟",["يموت النبات","يتكاثر وينتج بذوراً جديدة","تُزرع البذرة","يتفكك النبات"],1,"ثم يموت النبات ويتفكك ويصبح جزءاً من التربة."],
+/* درس 4 */
+[4,"الحيوان الذي يشبه السحلية في دورة الحياة هو:",["السلحفاة","الماعز","الذباب","السمكة"],0,"السحلية والسلحفاة كلتاهما تتكاثر بالبيوض.",1],
+[4,"في دورة حياة الضفدع: البيضة ← ؟ ← الضفدع الصغير ← الضفدع المكتمل النمو. ما المرحلة الناقصة؟",["البيضة","أبو ذنيبة","الضفدع الصغير","الضفدع المكتمل النمو"],1,"يفقس أبو ذنيبة من البيضة ويسبح ويتنفس بالخياشيم.",1],
+[4,"تغلّف بعض الحشرات في أثناء دورة حياتها بقشرة صلبة في مرحلة:",["اليرقة","الحشرة المكتملة النمو","العذراء","البيضة"],2,"في مرحلة العذراء تكوّن اليرقة حولها قشرة صلبة.",1],
+[4,"تتصف صغار السلاحف والدجاج بأنها:",["تبدأ حياتها بالبيضة","تعتني بنفسها","يغطي أجسامها الريش","تستطيع العيش على اليابسة وفي الماء"],0,"الحيوانات التي تتكاثر بالبيوض تبدأ حياتها بالبيضة.",1],
+[4,"أي المخلوقات الحية الآتية يمر بمرحلة التحول؟",["الإنسان","الضفدع","الجمل","الحبارى"],1,"الضفدع يتغير كثيراً من البيضة إلى أبي ذنيبة إلى ضفدع مكتمل.",1],
+[4,"أي الحيوانات الآتية لا تشبه أبويها وهي صغيرة؟",["الماعز","القطة","الأرانب","الضفدع"],3,"صغير الضفدع (أبو ذنيبة) لا يشبه الضفدع المكتمل.",1],
+[4,"ما الصفة المشتركة بين دورات حياة كل من الطيور والزواحف والأسماك؟",["جميع صغارها يمرون بمرحلة التحول","جميع صغارها يملكون يرقات","جميعها تتكاثر بالبيوض","جميع صغارها يمرون بمرحلة العذراء"],2,"الطيور والزواحف والأسماك كلها تتكاثر بالبيوض.",1],
+[4,"يتنفس أبو ذنيبة بواسطة:",["الرئتين","الخياشيم","الأجنحة","الأرجل"],1,"أبو ذنيبة يسبح ويتنفس بالخياشيم، ثم تنمو له رئتان."],
+[4,"في أي مرحلة من دورة حياة الخنفساء تتغذى على الحشرات؟",["البيضة","اليرقة","العذراء","الخنفساء المكتملة"],1,"اليرقة تتغذى على الحشرات."],
+[4,"ما آخر مرحلة في دورة حياة أي حيوان؟",["يتكاثر","يولد","يموت ويتحلل ويصبح جزءاً من التربة","ينمو"],2,"الحيوان يولد وينمو ويتكاثر ثم يموت ويتحلل."],
+/* درس 5 */
+[5,"تحصل معظم المنتجات على الطاقة من:",["الشمس","المحللات","المفترسات","الصخور"],0,"الطاقة تنتقل من الشمس إلى النباتات.",1],
+[5,"أي مما يلي يصف أفضل دور للنباتات الخضراء في البيئة؟",["يصنع الغذاء","تحلل الحيوانات الميتة","تأكل مخلوقات حية أخرى","تجدد التربة"],0,"النباتات منتجات تصنع غذاءها بنفسها.",1],
+[5,"أي مما يأتي مثال على حيوان آكل لحوم يعيش في نظام بيئي رطب؟",["الفيل","التمساح","الزرافة","الببغاء"],1,"آكلات اللحوم تعتمد في غذائها على الحيوانات.",1],
+[5,"أي مما يأتي مثال على حيوان مستهلك يعيش في نظام بيئي صحراوي؟",["البطريق","الضفدع","الأوز","الجمل"],3,"الجمل حيوان صحراوي، والحيوانات مستهلكات.",1],
+[5,"أي الحيوانات يتنافس مع الزرافة على الغذاء؟",["الخفافيش","البوم","الأعشاب","الحمار الوحشي"],3,"يتنافس مع الزرافة حيوان يأكل غذاءها نفسه، أما الأعشاب فهي غذاء وليست حيواناً.",1],
+[5,"الحيوان الذي يصطاد غيره من الحيوانات ليأكله يطلق عليه:",["فريسة","منتج","مفترس","مستهلك"],2,"المفترس يصطاد الحيوانات الأخرى ليأكلها.",1],
+[5,"في النظام البيئي تتفاعل المخلوقات الحية مع الأشياء غير الحية مثل:",["النبات","التربة","الإنسان","الحيوان"],1,"التربة والماء والشمس أشياء غير حية في النظام البيئي.",1],
+[5,"المخلوقات الحية التي مكّنها الخالق من صنع غذائها بنفسها هي:",["المحللات","المنتجات","المستهلكات","المستقبلات"],1,"المنتج مخلوق حي يصنع غذاءه بنفسه.",1],
+[5,"مخلوقات حية تحلل أجسام الحيوانات والنباتات الميتة، وتسمى:",["المنتجات","المستهلكات","المحللات","الفرائس"],2,"من أمثلتها البكتيريا والديدان."],
+[5,"الدب يأكل النباتات والحيوانات معاً، فهو من:",["آكلات الأعشاب","آكلات اللحوم","القوارت","المنتجات"],2,"القوارت تأكل النباتات والحيوانات معاً."],
+[5,"مكان يعيش فيه المخلوق الحي ويجد فيه حاجاته الأساسية يسمى:",["الموطن","الشبكة الغذائية","المحلل","الفريسة"],0,"هذا تعريف الموطن."],
+[5,"عدد من السلاسل الغذائية المتشابكة يسمى:",["السلسلة الغذائية","الشبكة الغذائية","النظام البيئي","الموطن"],1,"هذا تعريف الشبكة الغذائية."],
+/* درس 6 */
+[6,"ما التكيف الذي يساعد نبات الصبار على البقاء في البيئة الصحراوية؟",["أوراق كبيرة","أزهار صغيرة","ساق مغطاة بطبقة شمعية","أزهار مغطاة بطبقة شمعية"],2,"للنباتات الصحراوية تكيفات تقلل فقد الماء وتخزنه.",1],
+[6,"لماذا تهاجر بعض الحيوانات؟",["هرباً من الحيوانات المفترسة","تجنباً للطقس البارد","بحثاً عن آبائها","رغبة في تغيير أماكنها"],1,"بعض الحيوانات تهاجر من بيئة باردة أو فقيرة الغذاء إلى بيئة دافئة أو غنية بالغذاء.",1],
+[6,"أي مما يلي لا يدل على تكيفات النباتات الصحراوية؟",["الأوراق مغطاة بطبقة شمعية","الأوراق كبيرة رقيقة","لها أشواك","جذورها طويلة ممتدة"],1,"النباتات الصحراوية لها أشواك وأوراق إبرية وجذور ممتدة، وليست أوراقها كبيرة رقيقة.",1],
+[6,"تغطي جسم القنفذ أشواك حادة. كيف تساعده هذه الأشواك على البقاء؟",["تحافظ على درجة حرارة جسمه","تساعده على الإمساك بطعامه","تحميه من أعدائه المفترسين","تمكّنه من الحصول على الأكسجين"],2,"أشواك القنفذ الحادة تحميه من الأعداء.",1],
+[6,"كيف تستخدم الحيوانات خاصية التخفي للبقاء حية؟",["تعيش في غير بيئاتها","تحلل الحيوانات الميتة","تتخفى وتندمج في بيئاتها","تطلق أصواتاً تحذيرية"],2,"بعض الحيوانات تتخذ لون وشكل بيئتها لتختفي عن الأعداء.",1],
+[6,"يوضح الجدول عدد الطيور في نظام بيئي رطب: ٧٠٠ طير في الصيف و٦٠ طيراً في الشتاء. ما الفرق الواضح بين الفصلين؟",["تغرق أعداد كبيرة من الطيور عند انصهار الثلج","تقل أعداد الطيور بسبب افتراسها من قبل الحيوانات المفترسة في فصل الصيف","تموت أعداد كبيرة من الطيور في فصل الصيف","تهاجر أعداد كبيرة من الطيور في فصل الشتاء"],3,"الهجرة من التكيفات السلوكية، والطيور تهاجر تجنباً للطقس البارد.",1],
+[6,"يعيش الثعلب القطبي في القطب الشمالي. أي مما يلي يعد تكيفاً مع الجو شديد البرودة؟",["بقع ضوئية","فرو سميك","شفة مشقوقة","أشواك حادة"],1,"الفرو السميك يساعد على تحمل البرد الشديد.",1],
+[6,"أي تكيف يساعد الجمل على المشي على الرمال دون الغوص؟",["الخفّان","الأشواك الحادة","الزعانف","الأكياس الهوائية"],0,"للجمل خفّان يساعدانه على المشي على الرمال."],
+[6,"بعض الحيوانات العميقة في البحار فيها:",["بقع ضوء تضلل فرائسها","أشواك سامة","جذور ممتدة","أكياس هوائية"],0,"من تكيفات الحيوانات البحرية بقع الضوء."],
+[6,"لماذا تحتوي بعض الأعشاب البحرية على أكياس هوائية؟",["لتطفو على سطح الماء وتحصل على ضوء الشمس","لتخزن الماء","لتحمي نفسها من الحيوانات","لتتحرك بسرعة"],0,"الأكياس الهوائية تجعلها تطفو قرب الضوء."],
+/* درس 7 */
+[7,"أي مما يأتي يضر البيئة التي تعيش فيها؟",["التدوير","رمي النفايات","إعادة الاستخدام","زراعة الأشجار"],1,"النفايات تلوث الماء والتربة.",1],
+[7,"أي مما يلي لا يسبب أضراراً في البيئة؟",["زراعة الأشجار","تلويث البيئة","إزالة الغابات","إنشاء المصانع"],0,"زراعة الأشجار تغيير مفيد: تنقي الهواء وتحمي التربة.",1],
+[7,"كيف يمكن للإنسان حماية بيئته؟",["قطع الأشجار","صنع منتجات جديدة من مواد قديمة","استخدام الشيء مرة واحدة","استهلاك كميات كبيرة من الأشياء"],1,"التدوير هو صنع منتجات جديدة من مواد قديمة.",1],
+[7,"استهلاك أقل كمية ممكنة من الموارد يسمى:",["الترشيد","التدوير","التلوث","التنافس"],0,"هذا تعريف الترشيد."],
+[7,"استخدام الشيء أكثر من مرة يسمى:",["الترشيد","إعادة الاستخدام","التدوير","الاحتطاب"],1,"هذا تعريف إعادة الاستخدام."],
+[7,"ماذا تفعل البكتيريا والفطريات بالأوراق والمواد الميتة؟",["تحللها وتحولها إلى أملاح معدنية تُضاف إلى التربة","تحولها إلى صخور","تحولها إلى ماء","تجعلها تنمو"],0,"فتصبح سماداً يساعد النباتات على النمو."],
+[7,"لماذا يحدث التنافس بين المخلوقات الحية؟",["لأن بعض الموارد محدودة","لأن الموارد كثيرة جداً","لأنها تحب اللعب","لأنها تتشابه في اللون"],0,"بعض الموارد محدودة، فتتنافس المخلوقات للحصول عليها."],
+[7,"ماذا يحدث عند إدخال نباتات أو حيوانات جديدة إلى البيئة؟",["تتنافس مع المخلوقات الأصلية على الموارد","تزداد نظافة البيئة","يقل التلوث","تنخفض حرارة البيئة"],0,"بعض الأنواع الجديدة تنمو بسرعة وتستهلك موارد البيئة."],
+[7,"أي مما يأتي من فوائد زراعة الأشجار؟",["تنقية الهواء وتوفير مأوى للحيوانات","زيادة التلوث","انجراف التربة","حدوث الفيضانات"],0,"وتساعد جذورها أيضاً على الحفاظ على التربة."],
+/* درس 8 */
+[8,"أي مما يأتي لا يدل على كارثة طبيعية؟",["حرائق الغابات","الفيضان","الفطريات","الجفاف"],2,"الفيضان والجفاف والحرائق كوارث طبيعية.",1],
+[8,"ماذا يحدث إذا نقلت الأرانب من البيئة التي تعيش فيها؟",["سيتوافر للأرانب مواطن عيش أكثر","سيتوافر للثعابين غذاء أقل","سيتوافر للعقبان غذاء أكثر","ستختفي الأعشاب"],1,"الأرانب غذاء للحيوانات المفترسة، فإذا نُقلت قلّ غذاء من يعتمد عليها.",1],
+[8,"ما الذي يسبب الجفاف؟",["الأمراض","الحرائق","عدم هطول الأمطار فترة طويلة","الأمطار الغزيرة والعواصف"],2,"الجفاف يحدث عند انحباس الأمطار لفترة طويلة.",1],
+[8,"ما الذي يجعل المخلوق الحي مهدداً بالانقراض؟",["تكيّف المخلوق الحي في موطنه","عدم الاستطاعة على الهجرة عند تغير النظام البيئي","زيادة حجم موطن المخلوق الحي","زيادة أعداد المخلوق الحي"],1,"يصبح مهدداً إذا لم يستطع الهجرة أو التكيف.",1],
+[8,"كيف يغيّر الفيضان البيئة؟",["يجرف النباتات والتربة بعيداً عن مواطنها","يساعد النباتات على النمو بسرعة","يساعد على جفاف الأنهار والبحيرات","يسبب الحرائق"],0,"الفيضان يؤدي إلى انجراف التربة والنباتات وفقدان الحيوانات لمواطنها.",1],
+[8,"أي مما يأتي مهدد بالانقراض بسبب الصيد الجائر؟",["طائر الحبارى","الخنفساء","الضفدع","القنفذ"],0,"من الأمثلة: طائر الحبارى وغزال الردم."],
+[8,"ماذا تفعل الضفادع والأسماك أثناء الجفاف؟",["تدفن نفسها في الطين","تطير بعيداً","تبني أعشاشاً","تصطاد ليلاً"],0,"وتدخل في بيات طويل وتخرج عند عودة الرطوبة."],
+[8,"لماذا تتعرض النباتات غالباً للموت عند التغيرات الكبيرة في البيئة؟",["لأنها لا تستطيع الانتقال من مكان إلى آخر","لأنها لا تحتاج إلى الماء","لأنها تهاجر","لأنها تصطاد ليلاً"],0,"الحيوانات تهاجر، أما النباتات فلا تنتقل."],
+/* درس 9 */
+[9,"تتسبب البراكين في:",["سقوط الأمطار","تعرية الصخور","قتل المخلوقات الحية","حدوث الجفاف"],2,"ثوران البراكين قد يسبب تدمير المباني وأضراراً كبيرة للمخلوقات الحية.",1],
+[9,"تسمى الصخور المنصهرة التي توجد في باطن الأرض:",["اللابة","الصخور","الرماد","الصهارة"],3,"الصهارة عندما تصل إلى السطح تسمى لابة.",1],
+[9,"تتكسر الصخور فتهتز، وينتج عن اهتزازها:",["الفيضان","الزلزال","البركان","انزلاق التربة"],1,"ضغط الصفائح على بعضها يكسر الصخور ويسبب الزلزال.",1],
+[9,"في أي طبقات الأرض تحدث الزلازل؟",["الستار","بين القشرة واللب","القشرة","بين الستار واللب"],2,"الزلازل حركة فجائية لصخور القشرة الأرضية.",1],
+[9,"أي العمليات الآتية تعد من العمليات السريعة؟",["انفجار البراكين","ترسب الصخور","التجوية","التعرية"],0,"الصخور المنصهرة قد تنفجر بسرعة.",1],
+[9,"أي العوامل الآتية له دور رئيسي في حدوث الزلازل؟",["حركة صخور القشرة الأرضية","هبوب رياح شديدة","سقوط الأمطار","انزلاق التربة"],0,"تتحرك صفائح القشرة وتنزلق فتحدث الزلازل.",1],
+[9,"أحصى عالم أعداد الزلازل في شبه الجزيرة العربية: خليج العقبة (٥)، شمال ووسط البحر الأحمر (٣)، جنوب البحر الأحمر وجازان وشمال اليمن (٥٦)، وسط المملكة والدرع العربي (١٢). أين حدث أكبر عدد من الزلازل؟",["شمال ووسط البحر الأحمر","جنوب البحر الأحمر وجازان وشمال اليمن","وسط المملكة والدرع العربي","خليج العقبة"],1,"أكبر رقم في الجدول هو ٥٦.",1],
+[9,"ما الحركة المفاجئة لصخور قشرة الأرض؟",["الفيضان","الإعصار","الزلزال","الجفاف"],2,"الزلازل حركة فجائية لصخور القشرة الأرضية.",1],
+[9,"عندما تتدفق الصهارة على سطح الأرض تسمى:",["القشرة","اللابة","الرماد","الستار"],1,"الصهارة عند وصولها إلى السطح تسمى اللابة.",1],
+[9,"تتكون الأرض من ثلاث طبقات هي:",["القشرة والستار واللب","الصخور والتربة والماء","اللابة والرماد والغازات","السطحية وتحت السطحية والصخرية"],0,"القشرة هي الطبقة الخارجية، ثم الستار، ثم اللب."],
+[9,"كيف نحمي سكان السفوح الجبلية من انزلاق التربة؟",["بزراعة النباتات وبناء المسطحات والجدران","بقطع الأشجار","بزيادة الأمطار","بحفر التربة"],0,"النباتات والمسطحات والجدران تثبّت التربة والصخور."],
+[9,"أي مما يأتي يصاحب تدفق اللابة؟",["الصخور والغازات والرماد","الثلوج","الأمطار","الأسماك"],0,"يصاحب تدفق اللابة خروج قطع من الصخور والغازات والرماد."],
+/* درس 10 */
+[10,"أي العوامل الآتية ليس من عوامل التجوية؟",["المياه","الضوء","الرياح","النباتات"],1,"من عوامل التجوية الماء والمخلوقات الحية.",1],
+[10,"أي مما يلي يسبب حدوث عملية التعرية؟",["الأشياء الميتة","الصخور","الرياح","التربة"],2,"المياه والرياح تنقل الفتات الصخري.",1],
+[10,"أي العمليات الآتية تعد من العمليات البطيئة؟",["الفيضان","البركان","التجوية","الزلزال"],2,"تحدث التجوية عادة ببطء شديد.",1],
+[10,"أي الخيارات الآتية تحدث ببطء شديد ويصعب ملاحظتها؟",["التجوية - الفيضان - البركان","التعرية - الترسيب - الزلزال","التجوية - التعرية - الترسيب","الترسيب - الفيضان - الزلزال"],2,"التجوية والتعرية والترسيب عمليات بطيئة.",1],
+[10,"عملية تفتت الصخور إلى أجزاء أصغر تسمى:",["التجوية","التعرية","الترسيب","الزلزال"],0,"هذا تعريف التجوية."],
+[10,"عملية نقل الفتات الصخري الناتج عن التجوية تسمى:",["التجوية","التعرية","الانزلاق","الذوبان"],1,"هذا تعريف التعرية."],
+[10,"تجمّع فتات الصخور في أماكن مختلفة يسمى:",["الترسيب","التجوية","التعرية","الصهارة"],0,"هذا تعريف الترسيب."],
+[10,"الكثبان الرملية تتكوّن بفعل:",["الرياح التي تنقل الحبيبات ثم تترسب","الزلازل","البراكين","انزلاق التربة"],0,"الكثبان الرملية من الظواهر التي تميز الصحراء."],
+[10,"كيف يزيد الماء من تشقق الصخور؟",["يتجمد داخل الشقوق فيزيد من تشققها","يجعل الصخور أصلب","يحول الصخور إلى لابة","يمنع التجوية"],0,"عند ذوبان الماء تتكرر العملية فتتفتت الصخور."],
+[10,"كيف تسبب النباتات التجوية؟",["نموها في شقوق الصخور يسبب تفككها","تصنع الصخور","تجمّد الماء","تنقل الرمال"],0,"ونمو النباتات في الشقوق من عوامل التجوية."],
+/* درس 11 */
+[11,"ما أهمية الحيوانات للتربة؟",["تقلل من تعريتها","تفتت التربة فتسمح بدخول الهواء والماء","تكوّن الصخور","تقلل كمية الدبال فيها"],1,"حركة الحيوانات تفتت التربة فيدخلها الهواء والماء.",1],
+[11,"أي طبقة من طبقات التربة تحتوي على بقايا المخلوقات الحية المتحللة؟",["الطبقة السطحية","الطبقة تحت السطحية","الطبقة الصخرية","سطح التربة"],0,"الطبقة السطحية تحتوي على معظم المعادن والدبال.",1],
+[11,"أي التصرفات الآتية يساعد على المحافظة على التربة بوصفها مورداً طبيعياً؟",["إعادة استخدام الوقود الأحفوري","زراعتها والمحافظة على نظافتها","حرق النفايات","طمر النفايات"],1,"من طرق المحافظة على التربة زراعتها ومنع تعريتها والمحافظة على نظافتها.",1],
+[11,"صبّ خالد الماء على أربع عينات من التربة وسجل الوقت الذي استغرقه الماء للمرور: الرملية ٢٠ دقيقة، الغرينية ٣٠ دقيقة، الطفلية ٤٠ دقيقة، الطينية ٦٠ دقيقة. أي العينات تجف أسرع؟",["الطفلية","الطينية","الرملية","الغرينية"],2,"التربة الرملية تحتفظ بالقليل من الماء، فيمر منها بسرعة.",1],
+[11,"تريد فاطمة معرفة نسيج التربة في حديقة منزلها. ماذا يجب أن تفعل؟",["تلاحظ لون التربة","تحدد المعادن التي تكوّن التربة","تقيس عمق التربة","تلاحظ حجم الفتات الذي تتكوّن منه التربة"],3,"نسيج التربة يصف حجم حبات التربة.",1],
+[11,"أي العبارات الآتية تدل على أن التربة صالحة للزراعة؟",["تربة ذات لون أسود","تربة ذات لون أحمر","تربة تحتوي على الحديد","تربة تحتوي على صخور"],0,"التربة الداكنة أو السوداء غنية بالدبال، وهي أفضل أنواع التربة لنمو النباتات.",1],
+[11,"في أي طبقات التربة يكون معظم المعادن والدبال؟",["الطبقة السطحية","الطبقة تحت السطحية","الطبقة الصخرية","كلها بالتساوي"],0,"الطبقة السطحية داكنة وتحتوي على معظم المعادن والدبال.",1],
+[11,"تكون التربة بيضاء إذا كان أصلها:",["بقايا مخلوقات حية","صخوراً جيرية","غنية بالدبال","غنية بالحديد"],1,"التربة الناتجة من الصخور الجيرية بيضاء.",1],
+[11,"يستخدم المزارعون الدبال لتعويض نقص النيتروجين في التربة، والدبال خليط من بقايا مخلوقات حية بعد موتها وتحللها. ويعد هذا مثالاً على:",["إعادة الاستخدام","التدوير","التلوث","الترشيد"],1,"التدوير هو صنع منتجات جديدة من مواد قديمة.",1],
+[11,"التربة الغنية بالحديد لونها:",["حمراء","بيضاء","سوداء","زرقاء"],0,"الحمراء غنية بالحديد، والبيضاء من الصخور الجيرية."],
+[11,"أي أنواع التربة تحتفظ بالكثير من الماء؟",["الرملية","الطينية","الجيرية","الصخرية"],1,"الطينية حبيباتها صغيرة جداً وتحتفظ بالكثير من الماء."],
+[11,"لماذا تناسب التربة الطفلية نمو العديد من النباتات؟",["لأنها ليست رطبة جداً ولا جافة جداً","لأنها بلا حبيبات","لأنها بيضاء","لأنها تحتفظ بالماء كله"],0,"الطفلية مزيج من الرملية والغرينية والطينية."],
+[11,"كم يستغرق تكوّن ١ سم من التربة؟",["أكثر من ١٠٠٠ سنة","يوم واحد","أسبوع","سنة واحدة"],0,"التربة تحتاج إلى فترة زمنية طويلة جداً لتتكوّن."],
+/* درس 12 */
+[12,"أي مما يلي يعد مورداً طبيعياً غير متجدد؟",["الماء","الهواء","النباتات","الفحم الحجري"],3,"الوقود الأحفوري لا يمكن تعويضه بسهولة.",1],
+[12,"أي مما يلي يعد مورداً متجدداً؟",["الفحم الحجري","الغاز الطبيعي","الماء","النفط"],2,"الماء والهواء والنباتات والحيوانات موارد متجددة.",1],
+[12,"أي مما يأتي يعد من الوقود الأحفوري؟",["النفط","الرياح","الكهرباء","المياه الجوفية"],0,"أنواعه: الفحم الحجري والنفط والغاز الطبيعي.",1],
+[12,"يُطلق على النباتات والحيوانات:",["موارد متجددة","موارد غير متجددة","موارد لا يمكن تعويضها","موارد غير طبيعية"],0,"يمكن تعويضها بسهولة.",1],
+[12,"الطبعات نوع من:",["الأصداف","الأحافير","المعادن","النباتات"],1,"تترك المخلوقات الحية طبعات في مواد لينة ثم تتصلب.",1],
+[12,"تتكوّن أنواع الوقود الأحفوري من:",["بقايا النباتات والحيوانات التي عاشت قبل ملايين السنين","الصخور المنصهرة فقط","الرياح والماء","أشعة الشمس"],0,"ولهذا يحتاج تكوّنها إلى ملايين السنين."],
+[12,"أي مما يأتي مصدر للطاقة المتجددة؟",["الفحم الحجري","الطاقة الشمسية","النفط","الغاز الطبيعي"],1,"من الطاقة المتجددة الشمسية والرياح والمياه الجارية والحرارة الجوفية والوقود الحيوي."],
+[12,"تجويف فارغ في الصخر على شكل المخلوق الحي يسمى:",["القالب","النموذج","الطبعة","الكهرمان"],0,"يتكون القالب عندما يذوب الصدف داخل الفراغ."],
+[12,"يتكوّن إذا تسربت المعادن الذائبة إلى القالب وتصلبت:",["النموذج","القالب","اللابة","الدبال"],0,"فيأخذ شكل المخلوق نفسه."],
+[12,"أي مما يأتي يحفظ جسم المخلوق كاملاً؟",["الجليد، كما في أحفورة الماموث","أثر قدم","الطبعة","القالب"],0,"من الأحافير التي تحفظ الأجسام كاملة: الكهرمان والجليد."],
+[12,"ما الموقف الصحيح من مصادر الطاقة؟",["عدم الإسراف في استهلاكها مهما كان مصدرها","الإسراف في استهلاك الطاقة المتجددة","حرق الوقود بلا حساب","لا حاجة للمحافظة عليها"],0,"مهما كان مصدر الطاقة يجب المحافظة عليه."]
+];
+
+</script>
+<script>
+/* ---------- أدوات ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const AR = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+const LIDS = Object.keys(LESSONS).map(Number);
+const KEY = "sci3-hind-v1";
+let S = { name: "", L: {}, known: {}, exam: 0 };
+function load() { try { const r = localStorage.getItem(KEY); if (r) S = Object.assign(S, JSON.parse(r)); } catch (e) { } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
+function ls(id) { return S.L[id] || (S.L[id] = { act: {}, stars: 0, best: 0 }); }
+const totalStars = () => LIDS.reduce((n, i) => n + (S.L[i] ? S.L[i].stars : 0), 0);
+const uColor = id => UNITS.find(u => u.id === LESSONS[id].u).color;
+const unitOf = id => UNITS.find(u => u.id === LESSONS[id].u);
+
+/* ---------- القراءة بصوت عالٍ ---------- */
+let speaking = false;
+function stopSpeak() { try { speechSynthesis.cancel(); } catch (e) { } speaking = false; }
+function speak(text, btn) {
+  if (speaking) { stopSpeak(); if (btn) btn.textContent = "استمعي للدرس"; return; }
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text); u.lang = "ar-SA"; u.rate = 0.85;
+    u.onend = u.onerror = () => { speaking = false; if (btn) btn.textContent = "استمعي للدرس"; };
+    speaking = true; if (btn) btn.textContent = "إيقاف الصوت";
+    speechSynthesis.speak(u);
+  } catch (e) { speaking = false; }
+}
+const plain = h => h.replace(/<[^>]+>/g, "");
+function blockText(b) {
+  if (b.t === "def") return b.k + ". " + b.v;
+  if (b.t === "list" || b.t === "chips" || b.t === "steps") return b.h + ". " + b.i.map(plain).join(". ");
+  if (b.t === "cols") return b.h + ". " + b.c.map(c => c.h + ". " + c.i.map(plain).join(". ")).join(". ");
+  return plain(b.v || "");
+}
+
+/* ---------- عرض كتل الدرس ---------- */
+function renderBlock(b) {
+  if (b.t === "def") return `<div class="def"><span class="k">${esc(b.k)}</span><p>${esc(b.v)}</p></div>`;
+  if (b.t === "list") return `<section class="blk"><h3>${esc(b.h)}</h3><ul>${b.i.map(x => `<li>${x}</li>`).join("")}</ul></section>`;
+  if (b.t === "chips") return `<section class="blk"><h3>${esc(b.h)}</h3><div class="chips">${b.i.map(x => `<span class="chip">${esc(x)}</span>`).join("")}</div></section>`;
+  if (b.t === "steps") return `<section class="blk"><h3>${esc(b.h)}</h3><ol class="steps">${b.i.map(x => `<li>${x}</li>`).join("")}</ol></section>`;
+  if (b.t === "cols") return `<section class="blk"><h3>${esc(b.h)}</h3><div class="cols">${b.c.map(c => `<div class="cc"><h4>${esc(c.h)}</h4><ul>${c.i.map(x => `<li>${x}</li>`).join("")}</ul></div>`).join("")}</div></section>`;
+  if (b.t === "fact") return `<div class="fact">${esc(b.v)}</div>`;
+  if (b.t === "note") return `<div class="note"><b>تذكّري</b><p>${esc(b.v)}</p></div>`;
+  return "";
+}
+
+/* ---------- الأنشطة ---------- */
+function flash(el, cls) { el.classList.add(cls); setTimeout(() => el.classList.remove(cls), 450); }
+function win(el, msg) { const d = document.createElement("div"); d.className = "win"; d.textContent = msg || "أحسنتِ! أنهيتِ النشاط"; el.appendChild(d); }
+
+function mountMatch(el, d, done) {
+  const Lf = d.pairs.map((p, i) => ({ t: p[0], i })), Rt = shuffle(d.pairs.map((p, i) => ({ t: p[1], i })));
+  let sel = null, solved = 0;
+  el.innerHTML = `<p class="hint">اضغطي على العنصر من العمود الأيمن ثم على ما يناسبه من العمود الأيسر.</p><div class="mt"><div class="col">${Lf.map(x => `<button class="mi" data-s="l" data-i="${x.i}">${esc(x.t)}</button>`).join("")}</div><div class="col">${Rt.map(x => `<button class="mi" data-s="r" data-i="${x.i}">${esc(x.t)}</button>`).join("")}</div></div>`;
+  el.querySelector(".mt").onclick = e => {
+    const b = e.target.closest(".mi"); if (!b || b.classList.contains("ok")) return;
+    if (b.dataset.s === "l") { el.querySelectorAll('[data-s="l"]').forEach(x => x.classList.remove("sel")); b.classList.add("sel"); sel = b; }
+    else if (sel) {
+      if (sel.dataset.i === b.dataset.i) { sel.classList.remove("sel"); sel.classList.add("ok"); b.classList.add("ok"); sel = null; if (++solved === d.pairs.length) { win(el); done(); } }
+      else { flash(b, "no"); flash(sel, "no"); }
+    } else flash(b, "no");
+  };
+}
+
+function mountSort(el, d, done) {
+  const items = shuffle(d.items.map((x, i) => ({ t: x[0], b: x[1], i })));
+  let sel = null, left = items.length;
+  el.innerHTML = `<p class="hint">اضغطي على البطاقة ثم على الصندوق المناسب.</p><div class="tray">${items.map(x => `<button class="tile" data-b="${x.b}">${esc(x.t)}</button>`).join("")}</div><div class="buckets" style="--n:${d.b.length}">${d.b.map((n, i) => `<div class="bucket" data-b="${i}"><h4>${esc(n)}</h4><div class="drop"></div></div>`).join("")}</div>`;
+  el.onclick = e => {
+    const t = e.target.closest(".tile");
+    if (t && t.parentElement.classList.contains("tray")) { el.querySelectorAll(".tray .tile").forEach(x => x.classList.remove("sel")); t.classList.add("sel"); sel = t; return; }
+    const bk = e.target.closest(".bucket");
+    if (bk && sel) {
+      if (sel.dataset.b === bk.dataset.b) { sel.classList.remove("sel"); sel.classList.add("ok"); bk.querySelector(".drop").appendChild(sel); sel = null; if (--left === 0) { win(el); done(); } }
+      else { flash(sel, "no"); flash(bk, "no"); }
+    }
+  };
+}
+
+function mountOrder(el, d, done) {
+  const items = shuffle(d.items.map((t, i) => ({ t, i })));
+  let next = 0;
+  el.innerHTML = `<p class="hint">اضغطي على البطاقات بالترتيب الصحيح، من الأول إلى الأخير.</p><ol class="slots">${d.items.map(() => `<li class="slot"></li>`).join("")}</ol><div class="tray">${items.map(x => `<button class="tile" data-i="${x.i}">${esc(x.t)}</button>`).join("")}</div><button class="btn ghost reset">إعادة المحاولة</button>`;
+  const slots = [...el.querySelectorAll(".slot")];
+  el.onclick = e => {
+    if (e.target.closest(".reset")) { mountOrder(el, d, done); return; }
+    const t = e.target.closest(".tile"); if (!t || t.classList.contains("ok")) return;
+    if (+t.dataset.i === next) { t.classList.add("ok"); slots[next].textContent = t.textContent; slots[next].classList.add("on"); t.disabled = true; t.style.visibility = "hidden"; if (++next === d.items.length) { win(el); done(); } }
+    else flash(t, "no");
+  };
+}
+
+function mountTF(el, d, done) {
+  let ans = 0, right = 0;
+  el.innerHTML = d.items.map((it, i) => `<div class="tf" data-i="${i}"><p>${esc(it[0])}</p><div class="tfb"><button data-v="1" class="btn yes">صح</button><button data-v="0" class="btn nope">خطأ</button></div><p class="fb"></p></div>`).join("");
+  el.onclick = e => {
+    const b = e.target.closest("button[data-v]"); if (!b) return;
+    const w = b.closest(".tf"), it = d.items[+w.dataset.i]; if (w.classList.contains("done")) return;
+    const ok = (b.dataset.v === "1") === it[1]; w.classList.add("done", ok ? "good" : "bad");
+    w.querySelector(".fb").textContent = (ok ? "إجابة صحيحة. " : "ليست صحيحة. ") + it[2];
+    ans++; if (ok) right++;
+    if (ans === d.items.length) { win(el, `أجبتِ عن ${AR(right)} من ${AR(d.items.length)} بشكل صحيح`); done(); }
+  };
+}
+const MOUNT = { match: mountMatch, sort: mountSort, order: mountOrder, tf: mountTF };
+
+/* ---------- الاختبار القصير (يستخدم للدرس وللاختبار الشامل) ---------- */
+function mountQuiz(el, qs, onFinish, label) {
+  const Q = qs.map(q => {
+    const idx = shuffle(q[2].map((t, i) => ({ t, ok: i === q[3] })));
+    return { l: q[0], q: q[1], o: idx, e: q[4], f: q[5] };
+  });
+  let i = 0, score = 0; const wrong = [];
+  function show() {
+    const q = Q[i];
+    el.innerHTML = `<div class="qhead"><span>${label || "السؤال"} ${AR(i + 1)} من ${AR(Q.length)}</span><div class="bar"><i style="width:${(i / Q.length) * 100}%"></i></div></div>
+    <div class="q"><p class="qt">${esc(q.q)}</p><div class="opts">${q.o.map((o, k) => `<button class="opt" data-k="${k}"><b>${"أبجد"[k]}</b><span>${esc(o.t)}</span></button>`).join("")}</div><div class="fbq" hidden></div><button class="btn next" hidden>${i === Q.length - 1 ? "عرض النتيجة" : "السؤال التالي"}</button></div>`;
+    el.onclick = e => {
+      const b = e.target.closest(".opt"), nx = e.target.closest(".next");
+      if (nx) { i++; i < Q.length ? show() : finish(); return; }
+      if (!b || el.querySelector(".opt.lock")) return;
+      const k = +b.dataset.k, ok = q.o[k].ok;
+      el.querySelectorAll(".opt").forEach((x, n) => { x.classList.add("lock"); if (q.o[n].ok) x.classList.add("right"); });
+      if (!ok) { b.classList.add("wrong"); wrong.push(q); } else score++;
+      const fb = el.querySelector(".fbq"); fb.hidden = false; fb.className = "fbq " + (ok ? "good" : "bad");
+      fb.innerHTML = `<b>${ok ? "أحسنتِ، إجابة صحيحة" : "الإجابة الصحيحة: " + esc(q.o.find(x => x.ok).t)}</b><p>${esc(q.e)}</p>`;
+      el.querySelector(".next").hidden = false; el.querySelector(".next").focus();
+    };
+  }
+  function finish() { onFinish(score, Q.length, wrong); }
+  show();
+}
+
+/* ---------- العروض ---------- */
+const app = () => $("#app");
+function setNav(active) {
+  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + active));
+  $("#stars").innerHTML = `<span class="starico">★</span> ${AR(totalStars())} <small>من ${AR(LIDS.length * 3)}</small>`;
+}
+function stat(id) { const s = S.L[id]; if (!s) return "جديد"; if (s.stars) return "★".repeat(s.stars) + "☆".repeat(3 - s.stars); return Object.keys(s.act).length ? "بدأتِ" : "جديد"; }
+function levelName(n) { return n >= 30 ? "عالمة ماهرة" : n >= 15 ? "عالمة صغيرة" : n >= 5 ? "مستكشفة نشيطة" : "مستكشفة مبتدئة"; }
+
+function viewHome() {
+  setNav("home"); const st = totalStars();
+  const pct = Math.round((st / (LIDS.length * 3)) * 100);
+  app().innerHTML = `
+  <section class="hero">
+    <div><p class="eyebrow">علوم الصف الثالث الابتدائي · الفصل الدراسي الأول</p>
+    <h1>${S.name ? "أهلاً " + esc(S.name) + "، هيا نراجع" : "ذاكري العلوم بنفسك"}</h1>
+    <p class="lead">كل دروس الفصل الأول في مكان واحد: اقرئي الدرس، والعبي لتثبّتي المعلومة، ثم اختبري نفسك واجمعي النجوم.</p>
+    <div class="namebox"><label for="nm">اسمك على الشهادة</label><div><input id="nm" type="text" maxlength="30" placeholder="اكتبي اسمك هنا" value="${esc(S.name)}"><button class="btn" id="savename">حفظ</button></div></div></div>
+    <div class="prog"><div class="ring" style="--p:${pct}"><b>${AR(pct)}٪</b></div><p><b>${levelName(st)}</b><br>${AR(st)} نجمة من ${AR(LIDS.length * 3)}</p></div>
+  </section>
+  <div class="quick"><a class="btn" href="#cards">بطاقات المصطلحات</a><a class="btn alt" href="#exam">الاختبار الشامل</a></div>
+  ${UNITS.map(u => `<section class="unit" style="--uc:${u.color}"><header><span class="un">${AR(u.id)}</span><h2>الوحدة ${["", "الأولى", "الثانية", "الثالثة"][u.id]}: ${esc(u.name)}</h2></header>
+    ${u.chapters.map(c => `<h3 class="chn">${esc(c.name)}</h3><div class="lgrid">${c.lessons.map(id => `<a class="lcard" href="#l${id}"><span class="art" aria-hidden="true">${LESSONS[id].art}</span><span class="lt">الدرس ${AR(id)}</span><b>${esc(LESSONS[id].title)}</b><span class="ls">${stat(id)}</span></a>`).join("")}</div>`).join("")}
+  </section>`).join("")}
+  <p class="foot">إعداد المعلمة: هند الحيسوني · المحتوى مأخوذ من مذكرة علوم الصف الثالث والاختبارات المركزية للفصل الدراسي الأول</p>`;
+  $("#savename").onclick = () => { S.name = $("#nm").value.trim(); save(); viewHome(); };
+  $("#nm").onkeydown = e => { if (e.key === "Enter") $("#savename").click(); };
+}
+
+let tab = "read";
+function viewLesson(id) {
+  const L = LESSONS[id]; if (!L) return viewHome();
+  setNav("home"); const u = unitOf(id); const s = ls(id);
+  const idx = LIDS.indexOf(id), prev = LIDS[idx - 1], nxt = LIDS[idx + 1];
+  const lq = QS.filter(q => q[0] === id);
+  app().innerHTML = `<div class="lesson" style="--uc:${u.color}">
+    <a class="back" href="#home">‹ الرئيسية</a>
+    <header class="lhead"><div><p class="eyebrow">الوحدة ${AR(u.id)} · ${esc(u.name)}</p><h1>${esc(L.title)}</h1></div><div class="bigart" aria-hidden="true">${L.art}</div></header>
+    <div class="tabs" role="tablist"><button data-t="read" role="tab">١ اقرئي</button><button data-t="play" role="tab">٢ العبي <small>(${AR(Object.keys(s.act).length)} من ${AR(L.acts.length)})</small></button><button data-t="quiz" role="tab">٣ اختبري نفسك</button></div>
+    <div id="pane"></div>
+    <div class="pager">${prev ? `<a class="btn ghost" href="#l${prev}">‹ الدرس السابق</a>` : "<span></span>"}${nxt ? `<a class="btn ghost" href="#l${nxt}">الدرس التالي ›</a>` : `<a class="btn" href="#exam">الاختبار الشامل ›</a>`}</div></div>`;
+  const pane = $("#pane");
+  function go(t) {
+    tab = t; stopSpeak();
+    document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+    if (t === "read") {
+      pane.innerHTML = `<div class="tools"><button class="btn ghost" id="say">استمعي للدرس</button></div>${L.blocks.map(renderBlock).join("")}<div class="cta"><p>انتهيتِ من القراءة؟ جرّبي الألعاب لتثبّتي المعلومات.</p><button class="btn" data-go="play">ابدئي اللعب</button></div>`;
+      $("#say").onclick = e => speak(L.title + ". " + L.blocks.map(blockText).join(". "), e.target);
+      pane.querySelector("[data-go]").onclick = () => go("play"); window.scrollTo({ top: 0 });
+    } else if (t === "play") {
+      pane.innerHTML = L.acts.map((a, n) => `<section class="act ${s.act[n] ? "fin" : ""}"><h3><span>${AR(n + 1)}</span> ${esc(a.title)}</h3><div class="am" id="am${n}"></div></section>`).join("") + `<div class="cta"><button class="btn" data-go="quiz">اختبري نفسك</button></div>`;
+      L.acts.forEach((a, n) => MOUNT[a.type]($("#am" + n), a, () => { s.act[n] = 1; save(); pane.querySelectorAll(".act")[n].classList.add("fin"); document.querySelector('.tabs [data-t="play"] small').textContent = `(${AR(Object.keys(s.act).length)} من ${AR(L.acts.length)})`; }));
+      pane.querySelector("[data-go]").onclick = () => go("quiz");
+    } else {
+      pane.innerHTML = `<div class="quizbox" id="qb"></div>`;
+      const start = () => mountQuiz($("#qb"), shuffle(lq), (sc, n, wrong) => {
+        const r = sc / n, stars = r === 1 ? 3 : r >= 0.8 ? 2 : r >= 0.5 ? 1 : 0;
+        if (stars > s.stars) s.stars = stars; s.best = Math.max(s.best || 0, Math.round(r * 100)); save(); setNav("home");
+        $("#qb").innerHTML = `<div class="result"><div class="rstars" aria-label="${stars} نجوم">${[1, 2, 3].map(k => `<span class="${k <= stars ? "on" : ""}">★</span>`).join("")}</div><h2>${AR(sc)} من ${AR(n)}</h2><p>${stars === 3 ? "ممتاز! أتقنتِ هذا الدرس." : stars >= 1 ? "أحسنتِ. راجعي الأسئلة التي أخطأتِ فيها وأعيدي المحاولة لتحصلي على نجوم أكثر." : "لا بأس. ارجعي إلى الدرس واقرئيه مرة أخرى ثم أعيدي المحاولة."}</p>
+        ${wrong.length ? `<div class="review"><h3>راجعي هذه الأسئلة</h3>${wrong.map(q => `<div class="rv"><p>${esc(q.q)}</p><b>الجواب: ${esc(q.o.find(x => x.ok).t)}</b><small>${esc(q.e)}</small></div>`).join("")}</div>` : ""}
+        <div class="rbtn"><button class="btn" id="again">أعيدي الاختبار</button><button class="btn ghost" id="rd">اقرئي الدرس</button>${nxt ? `<a class="btn alt" href="#l${nxt}">الدرس التالي</a>` : `<a class="btn alt" href="#exam">الاختبار الشامل</a>`}</div></div>`;
+        $("#again").onclick = () => go("quiz"); $("#rd").onclick = () => go("read"); window.scrollTo({ top: 0 });
+      }, "السؤال");
+      start();
+    }
+  }
+  document.querySelector(".tabs").onclick = e => { const b = e.target.closest("button[data-t]"); if (b) go(b.dataset.t); };
+  go("read");
+}
+
+/* ---------- بطاقات المصطلحات ---------- */
+let cardState = { lesson: 0, deck: [], i: 0, flip: false, only: false };
+function buildDeck() {
+  let d = [];
+  LIDS.forEach(id => { if (!cardState.lesson || cardState.lesson === id) LESSONS[id].keys.forEach(k => d.push({ id, t: k[0], d: k[1], key: id + "|" + k[0] })); });
+  if (cardState.only) d = d.filter(c => !S.known[c.key]);
+  cardState.deck = d; cardState.i = 0; cardState.flip = false;
+}
+function viewCards() {
+  setNav("cards"); if (!cardState.deck.length && !cardState.only) buildDeck();
+  const d = cardState.deck, c = d[cardState.i], total = LIDS.reduce((n, id) => n + LESSONS[id].keys.length, 0), known = Object.keys(S.known).filter(k => S.known[k]).length;
+  app().innerHTML = `<div class="lesson" style="--uc:var(--brand)"><a class="back" href="#home">‹ الرئيسية</a>
+  <header class="lhead"><div><p class="eyebrow">راجعي المصطلحات المهمة</p><h1>بطاقات المصطلحات</h1></div></header>
+  <div class="ctl"><label for="fl">الدرس</label><select id="fl"><option value="0">كل الدروس</option>${LIDS.map(id => `<option value="${id}" ${cardState.lesson === id ? "selected" : ""}>${AR(id)}. ${esc(LESSONS[id].title)}</option>`).join("")}</select>
+  <label class="chk"><input type="checkbox" id="only" ${cardState.only ? "checked" : ""}> المصطلحات التي لم أعرفها بعد</label><span class="cnt">عرفتِ ${AR(known)} من ${AR(total)}</span></div>
+  ${c ? `<div class="deck"><p class="dn">البطاقة ${AR(cardState.i + 1)} من ${AR(d.length)} (الدرس ${AR(c.id)})</p><button class="flip ${cardState.flip ? "back" : ""}" id="flip" style="--uc:${uColor(c.id)}"><span class="face f">${esc(c.t)}<small>اضغطي لتري المعنى</small></span><span class="face b">${esc(c.d)}</span></button>
+  <div class="dbtn"><button class="btn ghost" id="pv">السابقة</button><button class="btn alt" id="kn">عرفتها</button><button class="btn" id="lt">سأراجعها</button><button class="btn ghost" id="nx">التالية</button></div></div>` : `<div class="result"><h2>أحسنتِ!</h2><p>عرفتِ كل المصطلحات في هذه المجموعة.</p><button class="btn" id="rs">ابدئي من جديد</button></div>`}</div>`;
+  $("#fl").onchange = e => { cardState.lesson = +e.target.value; buildDeck(); viewCards(); };
+  $("#only").onchange = e => { cardState.only = e.target.checked; buildDeck(); viewCards(); };
+  if (c) {
+    const mv = n => { cardState.i = (cardState.i + n + d.length) % d.length; cardState.flip = false; viewCards(); };
+    $("#flip").onclick = () => { cardState.flip = !cardState.flip; $("#flip").classList.toggle("back", cardState.flip); };
+    $("#pv").onclick = () => mv(-1); $("#nx").onclick = () => mv(1);
+    $("#kn").onclick = () => { S.known[c.key] = 1; save(); mv(1); }; $("#lt").onclick = () => { delete S.known[c.key]; save(); mv(1); };
+  } else $("#rs").onclick = () => { S.known = {}; save(); cardState.only = false; buildDeck(); viewCards(); };
+}
+
+/* ---------- الاختبار الشامل ---------- */
+function pickExam() {
+  const by = {}; shuffle(QS).forEach(q => (by[q[0]] = by[q[0]] || []).push(q));
+  const out = []; let r = 0;
+  while (out.length < 20) { let added = false; for (const id of LIDS) { if (by[id] && by[id][r] && out.length < 20) { out.push(by[id][r]); added = true; } } if (!added) break; r++; }
+  return shuffle(out);
+}
+function viewExam() {
+  setNav("exam");
+  app().innerHTML = `<div class="lesson" style="--uc:var(--brand)"><a class="back" href="#home">‹ الرئيسية</a>
+  <header class="lhead"><div><p class="eyebrow">مراجعة كل الدروس</p><h1>الاختبار الشامل</h1></div></header>
+  <div id="eb" class="quizbox"><div class="intro"><p>٢٠ سؤالاً من جميع دروس الفصل، أغلبها من الاختبارات المركزية. بعد كل سؤال سترين الإجابة الصحيحة والتفسير.</p><p>إذا حصلتِ على ٨٠٪ أو أكثر ستظهر لك شهادة التميز.</p><button class="btn" id="go">ابدئي الاختبار</button>${S.exam ? `<p class="best">أفضل نتيجة لك: ${AR(S.exam)}٪</p>` : ""}</div></div></div>`;
+  $("#go").onclick = () => mountQuiz($("#eb"), pickExam(), (sc, n, wrong) => {
+    const pct = Math.round((sc / n) * 100); if (pct > S.exam) { S.exam = pct; save(); }
+    const weak = [...new Set(wrong.map(q => q.l))].sort((a, b) => a - b);
+    $("#eb").innerHTML = `<div class="result"><h2>${AR(sc)} من ${AR(n)}</h2><p class="pc">النسبة: <bdi>${AR(pct)}٪</bdi></p><p>${pct >= 80 ? "نتيجة رائعة!" : pct >= 50 ? "نتيجة جيدة، وما زال أمامك دروس تحتاج إلى مراجعة." : "ارجعي إلى الدروس التالية ثم أعيدي الاختبار."}</p>
+      ${weak.length ? `<div class="review"><h3>دروس تحتاج إلى مراجعة</h3><div class="wk">${weak.map(id => `<a class="btn ghost" href="#l${id}">${AR(id)}. ${esc(LESSONS[id].title)}</a>`).join("")}</div></div>` : ""}
+      ${pct >= 80 ? `<div id="cert"></div>` : ""}
+      <div class="rbtn"><button class="btn" id="re">اختبار جديد</button><a class="btn ghost" href="#home">الرئيسية</a></div></div>`;
+    $("#re").onclick = viewExam;
+    if (pct >= 80) drawCert(pct);
+    window.scrollTo({ top: 0 });
+  }, "السؤال");
+}
+function drawCert(pct) {
+  const c = $("#cert"); const d = new Date().toLocaleDateString("ar-SA", { year: "numeric", month: "long", day: "numeric" });
+  const paint = () => {
+    c.innerHTML = `<div class="cert"><p class="c1">شهادة تميّز</p><p>تشهد المعلمة <b>هند الحيسوني</b> بأن الطالبة</p><p class="cn">${S.name ? esc(S.name) : "............"}</p><p>أتمّت مراجعة مادة العلوم للصف الثالث الابتدائي، الفصل الدراسي الأول، وحصلت على <b>${AR(pct)}٪</b> في الاختبار الشامل.</p><p class="cd">${d}</p></div>
+    ${S.name ? "" : `<div class="namebox"><label for="cn">اكتبي اسمك ليظهر على الشهادة</label><div><input id="cn" type="text" maxlength="30"><button class="btn" id="cs">حفظ</button></div></div>`}<p class="hint">التقطي صورة للشاشة لتحتفظي بالشهادة.</p>`;
+    const b = $("#cs"); if (b) b.onclick = () => { S.name = $("#cn").value.trim(); save(); paint(); };
+  };
+  paint();
+}
+
+/* ---------- التوجيه ---------- */
+function route() {
+  stopSpeak(); const h = (location.hash || "#home").slice(1);
+  if (h === "cards") viewCards(); else if (h === "exam") viewExam();
+  else if (/^l\d+$/.test(h)) { tab = "read"; viewLesson(+h.slice(1)); }
+  else viewHome();
+  window.scrollTo({ top: 0 });
+}
+load(); window.addEventListener("hashchange", route); route();
+
+</script>
+</body>
+</html>
